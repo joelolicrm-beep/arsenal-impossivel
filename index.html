@@ -1,0 +1,3011 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Arsenal Impossível — cartas de armas lendárias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chakra+Petch:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #070812;
+        --bg2: #0d0f24;
+        --panel: #12142e;
+        --panel2: #181b3d;
+        --ink: #f4f1e6;
+        --muted: #a7a9c9;
+        --amber: #ffb703;
+        --cyan: #2ee6e6;
+        --magenta: #ff3d8a;
+        --lime: #b6f34c;
+        --violet: #9b7bff;
+        --red: #ff4d4d;
+        --line: rgba(244, 241, 230, .16);
+        --charge: 0;
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: "Chakra Petch", system-ui, sans-serif;
+        background:
+          radial-gradient(900px 520px at 85% -10%, rgba(255, 61, 138, .22), transparent 60%),
+          radial-gradient(800px 600px at -10% 30%, rgba(46, 230, 230, .16), transparent 60%),
+          radial-gradient(700px 500px at 50% 115%, rgba(255, 183, 3, .14), transparent 60%),
+          linear-gradient(180deg, var(--bg2), var(--bg) 55%);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        overflow-x: hidden;
+      }
+      body::before {
+        content: "";
+        position: fixed; inset: 0; pointer-events: none; z-index: 0;
+        background-image:
+          radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,255,255,.8), transparent 60%),
+          radial-gradient(1px 1px at 78% 14%, rgba(255,255,255,.6), transparent 60%),
+          radial-gradient(1.5px 1.5px at 44% 68%, rgba(255,255,255,.5), transparent 60%),
+          radial-gradient(1px 1px at 92% 52%, rgba(255,255,255,.7), transparent 60%),
+          radial-gradient(1px 1px at 28% 88%, rgba(255,255,255,.5), transparent 60%),
+          radial-gradient(1.5px 1.5px at 63% 38%, rgba(255,255,255,.55), transparent 60%),
+          radial-gradient(1px 1px at 5% 60%, rgba(255,255,255,.6), transparent 60%),
+          radial-gradient(1px 1px at 86% 84%, rgba(255,255,255,.5), transparent 60%);
+      }
+      body::after {
+        content: "";
+        position: fixed; inset: 0; pointer-events: none; z-index: 0;
+        background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px);
+      }
+      main { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 28px 18px 56px; }
+
+      /* ---------- header ---------- */
+      .marquee {
+        display: flex; align-items: center; gap: 12px;
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .22em;
+        text-transform: uppercase; color: var(--amber);
+      }
+      .marquee::before, .marquee::after {
+        content: ""; flex: 1; height: 8px;
+        background-image: radial-gradient(circle, var(--amber) 2.2px, transparent 2.6px);
+        background-size: 18px 8px; background-repeat: repeat-x; background-position: center;
+        opacity: .75;
+      }
+      h1 {
+        font-family: "Bungee", sans-serif; font-weight: 400;
+        font-size: clamp(34px, 7.2vw, 66px); line-height: 1.04;
+        margin: 16px 0 10px; text-align: center; text-wrap: balance;
+        text-shadow: 0 3px 0 #7a2b00, 0 6px 22px rgba(255, 183, 3, .35);
+      }
+      h1 .hl { color: var(--amber); }
+      h1 .hl2 { color: var(--cyan); text-shadow: 0 3px 0 #064e4e, 0 6px 22px rgba(46, 230, 230, .4); }
+      .subtitle {
+        text-align: center; color: var(--muted); font-size: clamp(15px, 2.4vw, 18px);
+        max-width: 680px; margin: 0 auto; line-height: 1.5;
+      }
+      .subtitle strong { color: var(--ink); }
+
+      .stats-bar {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px;
+      }
+      .stat {
+        display: flex; align-items: center; gap: 8px;
+        background: rgba(255,255,255,.05); border: 1px solid var(--line);
+        border-radius: 999px; padding: 8px 16px;
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .06em;
+      }
+      .stat b { color: var(--amber); font-size: 15px; }
+      .coin-dot {
+        width: 16px; height: 16px; border-radius: 50%; flex: none;
+        background: radial-gradient(circle at 35% 32%, #ffe9a8, var(--amber) 55%, #b97a00);
+        box-shadow: inset 0 0 0 2px rgba(122,43,0,.55), 0 0 10px rgba(255,183,3,.5);
+      }
+
+      .nav-chips {
+        position: sticky; top: 10px; z-index: 20;
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+        margin: 24px auto 0; padding: 8px;
+        background: rgba(10, 11, 30, .78); backdrop-filter: blur(10px);
+        border: 1px solid var(--line); border-radius: 999px; width: fit-content; max-width: 100%;
+      }
+      .nav-chips a {
+        color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px;
+        padding: 8px 16px; border-radius: 999px; transition: background .15s;
+      }
+      .nav-chips a:hover { background: rgba(255,183,3,.18); color: var(--amber); }
+
+      section.block { margin-top: 44px; scroll-margin-top: 84px; }
+      .block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+      .block-head h2 { font-family: "Bungee", sans-serif; font-weight: 400; font-size: clamp(22px, 4.6vw, 32px); margin: 0; }
+      .block-head h2 .accent { color: var(--amber); }
+      .block-head .hint { color: var(--muted); font-size: 14px; max-width: 520px; line-height: 1.45; }
+      .block-head .hint strong { color: var(--ink); }
+
+      /* ---------- stage: personagem + pacotes ---------- */
+      .stage {
+        display: grid; grid-template-columns: minmax(320px, 440px) 1fr;
+        gap: 22px; margin-top: 30px; align-items: start;
+      }
+      .console {
+        position: sticky; top: 84px;
+        background: linear-gradient(180deg, var(--panel2), var(--panel));
+        border: 1px solid var(--line); border-radius: 22px;
+        padding: 20px 20px 18px;
+        box-shadow: 0 24px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.08);
+      }
+      .hero-name-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+      .hero-name {
+        background: transparent; border: 0; border-bottom: 1px dashed rgba(46,230,230,.5);
+        color: var(--cyan); font-family: "Bungee", sans-serif; font-size: 19px;
+        text-align: center; width: 220px; max-width: 70vw; padding: 2px 4px 5px;
+      }
+      .hero-name:focus { outline: none; border-bottom-color: var(--cyan); }
+      .hero-title {
+        text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 11.5px;
+        letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 7px;
+      }
+      .hero-title b { color: var(--magenta); }
+
+      .hero-stage { position: relative; width: 210px; height: 210px; margin: 14px auto 2px; }
+      .aura {
+        position: absolute; inset: 6px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,183,3,calc(.12 + var(--charge) * .5)) 0%, rgba(255,61,138,calc(var(--charge) * .35)) 55%, transparent 72%);
+        transform: scale(calc(.82 + var(--charge) * .34));
+        transition: transform .6s cubic-bezier(.2,1.4,.4,1), background .6s;
+        filter: blur(2px);
+      }
+      .ring {
+        position: absolute; border-radius: 50%; border: 2px dashed rgba(46,230,230,.4);
+        animation: spin 30s linear infinite;
+      }
+      .ring.r1 { inset: 0; }
+      .ring.r2 { inset: 18px; border-color: rgba(255,61,138,.4); animation-direction: reverse; animation-duration: 20s; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .hero-svg { position: absolute; inset: 26px; width: calc(100% - 52px); height: calc(100% - 52px); }
+      .hero-svg .eyes { fill: var(--amber); filter: drop-shadow(0 0 calc(2px + var(--charge) * 7px) var(--amber)); }
+      .hero-stage.shake { animation: shake .45s ease-in-out; }
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-7px) rotate(-1.5deg); }
+        45% { transform: translateX(6px) rotate(1.5deg); }
+        70% { transform: translateX(-4px); }
+      }
+      .slots-label { text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; margin-top: 8px; }
+      .slots-label b { color: var(--ink); }
+      .slots-grid {
+        display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px;
+      }
+      .slot {
+        aspect-ratio: 1; border-radius: 12px; border: 1.5px dashed rgba(244,241,230,.22);
+        display: grid; place-items: center; color: rgba(244,241,230,.28);
+        font-family: "IBM Plex Mono", monospace; font-size: 13px;
+        background: rgba(0,0,0,.22); padding: 0; cursor: default;
+      }
+      .slot.filled {
+        border-style: solid; cursor: pointer; color: #0b0c1e;
+        background: linear-gradient(160deg, color-mix(in srgb, var(--rc) 78%, white), var(--rc));
+        box-shadow: 0 0 14px color-mix(in srgb, var(--rc) 55%, transparent);
+        transition: transform .12s;
+      }
+      .slot.filled:hover { transform: translateY(-2px); }
+      .slot svg { width: 62%; height: 62%; }
+
+      .power-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; gap: 10px; }
+      .power-label { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+      .power-num {
+        font-family: "IBM Plex Mono", monospace; font-weight: 700;
+        font-size: clamp(20px, 5vw, 26px); color: var(--amber); text-align: right;
+        text-shadow: 0 0 18px rgba(255,183,3,.45); white-space: nowrap;
+      }
+      .meter {
+        position: relative; height: 22px; margin-top: 12px; border-radius: 8px;
+        background: #0a0b1e; border: 1px solid var(--line);
+      }
+      .meter-fill {
+        height: 100%; width: 0%; border-radius: 7px;
+        background: repeating-linear-gradient(115deg, rgba(255,255,255,.22) 0 10px, transparent 10px 20px),
+                    linear-gradient(90deg, var(--cyan), var(--lime) 38%, var(--amber) 68%, var(--magenta) 92%, var(--red));
+        background-size: 200% 100%, 100% 100%;
+        transition: width .65s cubic-bezier(.2,1.2,.3,1);
+        box-shadow: 0 0 22px rgba(255, 120, 40, .55);
+      }
+      .synergy { margin-top: 12px; font-size: 13.5px; color: var(--muted); line-height: 1.5; text-align: center; min-height: 20px; }
+      .synergy b { color: var(--lime); }
+      .console-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+
+      .btn-ghost {
+        min-height: 48px; border-radius: 14px; cursor: pointer; padding: 8px 10px;
+        font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 14.5px;
+        color: var(--ink); background: rgba(255,255,255,.05);
+        border: 1px solid var(--line); transition: background .15s, transform .08s;
+      }
+      .btn-ghost:hover:not(:disabled) { background: rgba(255,255,255,.11); }
+      .btn-ghost:active:not(:disabled) { transform: translateY(2px); }
+      .btn-ghost:disabled { opacity: .38; cursor: default; }
+
+      /* ---------- pacotes ---------- */
+      .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .pack {
+        position: relative; border-radius: 18px; padding: 18px 16px 16px; text-align: center;
+        border: 1px solid var(--line); overflow: hidden;
+        background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.015));
+      }
+      .pack::before {
+        content: ""; position: absolute; inset: 0 0 auto; height: 5px;
+        background: linear-gradient(90deg, transparent, var(--pc), transparent);
+      }
+      .pack-art { width: 74px; height: 100px; margin: 4px auto 10px; position: relative; }
+      .pack-art .mini-card {
+        position: absolute; inset: 0; border-radius: 9px;
+        border: 2px solid var(--pc);
+        background:
+          radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--pc) 45%, transparent), transparent 62%),
+          linear-gradient(165deg, #23265c, #10122e);
+        display: grid; place-items: center; color: var(--pc);
+        box-shadow: 0 12px 26px rgba(0,0,0,.45), 0 0 20px color-mix(in srgb, var(--pc) 40%, transparent);
+      }
+      .pack-art .mini-card svg { width: 40px; height: 40px; }
+      .pack-art .back1 { transform: rotate(-9deg) translateX(-9px); opacity: .55; }
+      .pack-art .back2 { transform: rotate(9deg) translateX(9px); opacity: .55; }
+      .pack h3 { font-family: "Bungee", sans-serif; font-weight: 400; font-size: 17px; margin: 0 0 6px; }
+      .pack p { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0 0 12px; min-height: 58px; }
+      .pack p b { color: var(--ink); }
+      .price-row { display: flex; align-items: center; justify-content: center; gap: 9px; margin-bottom: 12px; font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+      .price-old { color: var(--muted); text-decoration: line-through; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+      .price-free {
+        color: #10240a; background: var(--lime); font-weight: 700; white-space: nowrap;
+        padding: 3px 10px; border-radius: 999px; letter-spacing: .06em;
+        box-shadow: 0 0 14px rgba(182,243,76,.45);
+      }
+      .btn-open {
+        display: block; width: 100%; min-height: 52px;
+        font-family: "Bungee", sans-serif; font-size: 16px;
+        color: #2a1500; background: linear-gradient(180deg, #ffd34d, var(--amber) 55%, #ff8a00);
+        border: 0; border-radius: 14px; cursor: pointer;
+        box-shadow: 0 5px 0 #8a4d00, 0 14px 28px rgba(255,150,0,.3);
+        transition: transform .08s, box-shadow .08s, filter .2s;
+      }
+      .btn-open:hover:not(:disabled) { filter: brightness(1.07); }
+      .btn-open:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #8a4d00; }
+      .btn-open:disabled { filter: grayscale(.5) brightness(.75); cursor: default; box-shadow: 0 3px 0 #4a4a55; }
+      .pack.locked .pack-art { filter: grayscale(.7) brightness(.72); }
+      .pack.locked h3 { color: var(--muted); }
+
+      /* ---------- espera de 24h entre pacotes ---------- */
+      .pack-cooldown {
+        display: flex; align-items: center; justify-content: space-between;
+        flex-wrap: wrap; gap: 14px 22px; margin: 18px 0 20px; padding: 18px 20px;
+        border-radius: 18px; border: 1.5px solid rgba(182, 243, 76, .55);
+        background:
+          radial-gradient(460px 180px at 12% 0%, rgba(182, 243, 76, .18), transparent 70%),
+          linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+        box-shadow: 0 16px 38px rgba(0,0,0,.38);
+      }
+      .pack-cooldown.locked {
+        border-color: rgba(255, 183, 3, .62);
+        background:
+          radial-gradient(460px 180px at 12% 0%, rgba(255, 183, 3, .2), transparent 70%),
+          linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+      }
+      .pack-cooldown.compact { margin: 22px auto 0; padding: 15px 18px; max-width: 880px; text-align: left; }
+      .cooldown-main { min-width: min(100%, 320px); flex: 1 1 340px; }
+      .cooldown-label {
+        font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 700;
+        letter-spacing: .2em; text-transform: uppercase; color: var(--lime);
+      }
+      .pack-cooldown.locked .cooldown-label { color: var(--amber); }
+      .cooldown-timer {
+        font-family: "IBM Plex Mono", monospace; font-weight: 700;
+        font-size: clamp(32px, 6.4vw, 46px); line-height: 1.08; margin-top: 4px;
+        color: var(--lime); font-variant-numeric: tabular-nums;
+        text-shadow: 0 0 24px rgba(182, 243, 76, .4);
+      }
+      .pack-cooldown.locked .cooldown-timer { color: var(--amber); text-shadow: 0 0 24px rgba(255, 183, 3, .42); }
+      .pack-cooldown.compact .cooldown-timer { font-size: clamp(26px, 5vw, 36px); }
+      .cooldown-text { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 7px 0 0; max-width: 620px; }
+      .cooldown-text b { color: var(--ink); }
+      .cooldown-when {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 700;
+        color: var(--ink); border: 1px solid var(--line); border-radius: 999px;
+        padding: 9px 15px; background: rgba(0,0,0,.3); white-space: normal; text-align: center;
+      }
+      .side-stats b { white-space: nowrap; }
+
+      .reveal-zone { margin-top: 18px; }
+      .reveal-empty {
+        border: 1.5px dashed var(--line); border-radius: 18px; padding: 30px 22px; text-align: center;
+        color: var(--muted); line-height: 1.55; font-size: 15px;
+      }
+      .reveal-empty b { color: var(--ink); display: block; font-size: 16.5px; margin-bottom: 4px; }
+      .reveal-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 14px;
+      }
+
+      /* ---------- carta ---------- */
+      .card {
+        --rc: #8b93b8;
+        position: relative; border-radius: 16px; padding: 10px 10px 12px;
+        text-align: left; color: var(--ink); width: 100%;
+        font-family: "Chakra Petch", sans-serif;
+        background:
+          radial-gradient(240px 150px at 50% -10%, color-mix(in srgb, var(--rc) 34%, transparent), transparent 70%),
+          linear-gradient(175deg, #1d2050, #0e1029 70%);
+        border: 2px solid var(--rc);
+        box-shadow: 0 14px 30px rgba(0,0,0,.45), 0 0 18px color-mix(in srgb, var(--rc) 32%, transparent),
+                    inset 0 1px 0 rgba(255,255,255,.14);
+      }
+      button.card { cursor: pointer; transition: transform .15s, box-shadow .15s; }
+      button.card:hover { transform: translateY(-4px); }
+      .card.equipped {
+        box-shadow: 0 14px 30px rgba(0,0,0,.45), 0 0 0 3px var(--lime),
+                    0 0 26px rgba(182,243,76,.5), inset 0 1px 0 rgba(255,255,255,.14);
+      }
+      .card.r-mythic {
+        background:
+          radial-gradient(260px 170px at 50% -10%, rgba(255,61,138,.5), transparent 70%),
+          linear-gradient(175deg, #3d1140, #160a2e 70%);
+      }
+      .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+      .rarity-tag {
+        font-family: "IBM Plex Mono", monospace; font-size: 9.5px; font-weight: 700;
+        letter-spacing: .16em; text-transform: uppercase; color: #0b0c1e;
+        background: var(--rc); border-radius: 999px; padding: 3px 8px; white-space: nowrap;
+      }
+      .tier-tag {
+        font-family: "Bungee", sans-serif; font-size: 13px; color: var(--rc);
+        text-shadow: 0 0 12px color-mix(in srgb, var(--rc) 70%, transparent); white-space: nowrap;
+      }
+      .card-art {
+        position: relative; height: 104px; margin: 9px 0 8px; border-radius: 11px;
+        display: grid; place-items: center; overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--rc) 42%, transparent), transparent 66%),
+          repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 8px, transparent 8px 16px),
+          rgba(0,0,0,.34);
+        border: 1px solid color-mix(in srgb, var(--rc) 45%, transparent);
+        color: color-mix(in srgb, var(--rc) 82%, white);
+      }
+      .card-art svg { width: 76px; height: 76px; filter: drop-shadow(0 0 12px color-mix(in srgb, var(--rc) 75%, transparent)); }
+      .count-badge {
+        position: absolute; top: 7px; right: 7px;
+        font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 11.5px;
+        background: rgba(0,0,0,.68); color: var(--amber);
+        border: 1px solid rgba(255,183,3,.55); border-radius: 999px; padding: 2px 8px;
+      }
+      .equipped-badge {
+        position: absolute; top: 7px; left: 7px;
+        font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 10px; letter-spacing: .1em;
+        background: var(--lime); color: #10240a; border-radius: 999px; padding: 3px 8px;
+      }
+      .card-name { font-weight: 700; font-size: 15px; line-height: 1.25; min-height: 38px; }
+      .card-origin {
+        font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .16em;
+        text-transform: uppercase; color: var(--muted); margin-top: 3px;
+      }
+      .card-flavor { color: var(--muted); font-size: 12px; line-height: 1.45; margin-top: 7px; min-height: 52px; }
+      .card-foot {
+        display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+        margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line);
+      }
+      .card-power { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 14.5px; color: var(--amber); white-space: nowrap; }
+      .card-power small { display: block; font-size: 9px; letter-spacing: .18em; color: var(--muted); font-weight: 500; }
+      .effect-tag {
+        font-family: "IBM Plex Mono", monospace; font-size: 10px; font-weight: 700; letter-spacing: .08em;
+        text-transform: uppercase; color: var(--cyan);
+        border: 1px solid rgba(46,230,230,.45); border-radius: 999px; padding: 3px 8px;
+        text-align: center; max-width: 100%;
+      }
+      .card.new-card { animation: cardIn .6s cubic-bezier(.2,1.5,.4,1) backwards; }
+      @keyframes cardIn {
+        from { transform: rotateY(88deg) translateY(16px) scale(.92); opacity: 0; }
+        to { transform: none; opacity: 1; }
+      }
+      .card .new-flag {
+        position: absolute; top: -9px; right: 12px; z-index: 2;
+        font-family: "Bungee", sans-serif; font-size: 10.5px; color: #2a1500;
+        background: var(--amber); border-radius: 999px; padding: 3px 9px;
+        transform: rotate(4deg); box-shadow: 0 4px 12px rgba(0,0,0,.4);
+      }
+
+      /* ---------- categoria especial: Top 10 ---------- */
+      .special-section {
+        margin-top: 44px; scroll-margin-top: 84px; border-radius: 22px; padding: 22px;
+        border: 2px solid rgba(255, 228, 94, .65);
+        background:
+          radial-gradient(620px 280px at 50% -80px, rgba(255, 228, 94, .22), transparent 70%),
+          radial-gradient(520px 300px at 100% 110%, rgba(255, 61, 138, .16), transparent 70%),
+          linear-gradient(180deg, #241a3d, #120e2a 70%);
+        box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 24px 60px rgba(0,0,0,.5), 0 0 44px rgba(255, 210, 63, .18);
+      }
+      .special-section .block-head h2 { color: #ffe45e; text-shadow: 0 3px 0 #6d4d00, 0 0 26px rgba(255,210,63,.45); }
+      .top10-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 14px; margin-top: 16px; }
+      .top10-item {
+        position: relative; text-align: left; width: 100%; color: var(--ink);
+        font-family: "Chakra Petch", sans-serif; border-radius: 16px; padding: 12px;
+        border: 2px solid rgba(255, 228, 94, .75);
+        background:
+          radial-gradient(220px 130px at 50% -10%, rgba(255,228,94,.34), transparent 70%),
+          linear-gradient(175deg, #33235e, #170f33 72%);
+        box-shadow: 0 14px 30px rgba(0,0,0,.45), 0 0 22px rgba(255,210,63,.28), inset 0 1px 0 rgba(255,255,255,.2);
+      }
+      button.top10-item { cursor: pointer; transition: transform .15s; }
+      button.top10-item:hover { transform: translateY(-4px); }
+      .top10-item.locked { opacity: .62; border-style: dashed; }
+      .top10-item.equipped { box-shadow: 0 14px 30px rgba(0,0,0,.45), 0 0 0 3px var(--lime), 0 0 28px rgba(182,243,76,.5); }
+      .top10-pos {
+        font-family: "Bungee", sans-serif; font-size: 21px; color: #ffe45e;
+        text-shadow: 0 2px 0 #6d4d00, 0 0 16px rgba(255,210,63,.65);
+      }
+      .top10-art { display: grid; place-items: center; height: 74px; color: #ffe9a8; margin: 4px 0 6px; }
+      .top10-art svg { width: 62px; height: 62px; filter: drop-shadow(0 0 13px rgba(255,210,63,.8)); }
+      .top10-name { font-weight: 700; font-size: 14.5px; line-height: 1.3; min-height: 38px; }
+      .top10-meta { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 4px; line-height: 1.6; }
+      .top10-meta .owned { color: var(--lime); }
+      .top10-score { font-family: "IBM Plex Mono", monospace; font-weight: 700; color: #ffe45e; font-size: 15px; margin-top: 7px; }
+      .top10-score small { color: var(--muted); font-weight: 500; font-size: 10px; letter-spacing: .14em; }
+
+      .card.r-especial {
+        border-color: #ffe45e;
+        background:
+          radial-gradient(260px 170px at 50% -10%, rgba(255,228,94,.5), transparent 70%),
+          linear-gradient(175deg, #3d2a10, #1d1033 72%);
+        box-shadow: 0 14px 30px rgba(0,0,0,.5), 0 0 30px rgba(255,210,63,.45), inset 0 1px 0 rgba(255,255,255,.25);
+      }
+      .special-rank {
+        position: absolute; left: 7px; bottom: 7px;
+        font-family: "Bungee", sans-serif; font-size: 10px; color: #2a1500;
+        background: linear-gradient(180deg, #fff3b0, #ffd23f);
+        border-radius: 999px; padding: 3px 9px; box-shadow: 0 4px 12px rgba(0,0,0,.45);
+      }
+      .card-power .score-max { font-size: 11px; color: var(--muted); font-weight: 500; }
+      .card-power .force { display: block; font-size: 10.5px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+      .chip.chip-special { border-color: rgba(255,228,94,.7); color: #ffe45e; }
+      .chip.chip-special.active { background: linear-gradient(180deg, #fff3b0, #ffd23f); color: #2a1500; border-color: #ffd23f; }
+      .rank-group-special {
+        border: 2px solid rgba(255,228,94,.65); border-radius: 18px; padding: 16px 16px 6px;
+        background: radial-gradient(520px 220px at 50% -60px, rgba(255,228,94,.2), transparent 70%), rgba(0,0,0,.22);
+        box-shadow: 0 0 34px rgba(255,210,63,.16);
+      }
+      .rank-row .r-pos { font-family: "Bungee", sans-serif; color: #ffe45e; font-size: 15px; }
+      .rank-row .r-power small { display: block; color: var(--muted); font-weight: 500; font-size: 10px; margin-top: 2px; }
+
+      /* ---------- coleção ---------- */
+      .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 18px; }
+      .chip {
+        border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--ink);
+        border-radius: 999px; padding: 8px 15px; font-family: "Chakra Petch", sans-serif;
+        font-weight: 700; font-size: 13.5px; cursor: pointer; transition: background .15s, color .15s;
+      }
+      .chip:hover { background: rgba(255,255,255,.11); }
+      .chip.active { background: var(--amber); color: #2a1500; border-color: var(--amber); }
+      .filters select {
+        margin-left: auto; background: var(--panel2); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px;
+        font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 13.5px; cursor: pointer;
+      }
+      .collection-grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 16px;
+      }
+      .collection-empty {
+        border: 1.5px dashed var(--line); border-radius: 18px; padding: 34px 22px; text-align: center;
+        color: var(--muted); line-height: 1.55;
+      }
+
+      /* ---------- arena ---------- */
+      .arena {
+        border: 1px solid var(--line); border-radius: 22px; padding: 22px;
+        background:
+          radial-gradient(560px 260px at 50% -60px, rgba(255,61,138,.2), transparent 70%),
+          linear-gradient(180deg, var(--panel2), var(--panel));
+        box-shadow: 0 24px 60px rgba(0,0,0,.45);
+      }
+      .difficulty-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+      .fighters {
+        display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center;
+      }
+      .fighter { text-align: center; }
+      .fighter .hero-stage { width: 168px; height: 168px; margin: 0 auto; }
+      .fighter .hero-svg { inset: 20px; width: calc(100% - 40px); height: calc(100% - 40px); }
+      .fighter.enemy .aura {
+        background: radial-gradient(circle, rgba(255,77,77,.4) 0%, rgba(155,123,255,.3) 55%, transparent 72%);
+        transform: scale(1);
+      }
+      .fighter.enemy .ring { border-color: rgba(255,77,77,.45); }
+      .fighter.enemy .eyes { fill: var(--red); filter: drop-shadow(0 0 7px var(--red)); }
+      .fighter-name { font-family: "Bungee", sans-serif; font-size: clamp(15px, 3.4vw, 19px); margin-top: 8px; line-height: 1.25; }
+      .fighter-sub { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+      .hp-bar {
+        height: 18px; border-radius: 999px; background: #0a0b1e; border: 1px solid var(--line);
+        overflow: hidden; margin-top: 12px;
+      }
+      .hp-fill {
+        height: 100%; width: 100%; border-radius: 999px;
+        background: linear-gradient(90deg, #57c93c, var(--lime));
+        transition: width .55s cubic-bezier(.2,1.1,.3,1);
+      }
+      .fighter.enemy .hp-fill { background: linear-gradient(90deg, #c22e6e, var(--magenta)); }
+      .hp-text { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted); margin-top: 6px; }
+      .vs-badge {
+        font-family: "Bungee", sans-serif; font-size: clamp(24px, 6vw, 40px); color: var(--amber);
+        text-shadow: 0 3px 0 #7a2b00, 0 0 26px rgba(255,183,3,.5);
+        transform: rotate(-6deg);
+      }
+      .enemy-weapons { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 12px; min-height: 26px; }
+      .enemy-weapons .ew {
+        font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--muted);
+        border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px;
+        animation: cardIn .4s ease-out backwards;
+      }
+      .enemy-weapons .ew b { color: var(--magenta); font-weight: 700; }
+
+      .battle-controls { margin-top: 22px; text-align: center; }
+      .btn-fight {
+        display: inline-block; min-height: 60px; padding: 0 38px;
+        font-family: "Bungee", sans-serif; font-size: clamp(17px, 4.4vw, 21px);
+        color: #fff; background: linear-gradient(180deg, #ff6aa9, var(--magenta) 55%, #c2185b);
+        border: 0; border-radius: 16px; cursor: pointer;
+        box-shadow: 0 6px 0 #6d0f36, 0 16px 34px rgba(255,61,138,.35);
+        transition: transform .08s, box-shadow .08s, filter .2s;
+      }
+      .btn-fight:hover:not(:disabled) { filter: brightness(1.08); }
+      .btn-fight:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 #6d0f36; }
+      .btn-fight:disabled { filter: grayscale(.55) brightness(.75); cursor: default; box-shadow: 0 3px 0 #4a4a55; }
+      .battle-hint { color: var(--muted); font-size: 13.5px; margin-top: 12px; line-height: 1.5; }
+      .battle-hint b { color: var(--amber); }
+
+      .hand-label {
+        font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .2em;
+        text-transform: uppercase; color: var(--muted); text-align: center; margin: 22px 0 12px;
+      }
+      .hand { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 780px; margin: 0 auto; }
+      .hand .card-art { height: 82px; }
+      .hand .card-art svg { width: 60px; height: 60px; }
+      .hand .card-flavor { display: none; }
+      .hand .card-name { min-height: 0; font-size: 14px; }
+
+      .battle-log {
+        margin: 22px auto 0; max-width: 780px; max-height: 240px; overflow-y: auto;
+        background: rgba(0,0,0,.34); border: 1px dashed rgba(255,183,3,.35);
+        border-radius: 14px; padding: 14px 18px;
+        font-size: 14.5px; line-height: 1.65;
+      }
+      .battle-log p { margin: 0 0 6px; }
+      .battle-log p:last-child { margin-bottom: 0; }
+      .battle-log .you b { color: var(--cyan); }
+      .battle-log .foe b { color: var(--magenta); }
+      .battle-log .sys { color: var(--amber); font-weight: 700; }
+      .battle-log .dmg { font-family: "IBM Plex Mono", monospace; font-weight: 700; color: var(--amber); }
+      .battle-log .crit { color: var(--red); font-weight: 700; }
+
+      .verdict {
+        display: none; margin: 22px auto 0; max-width: 780px; text-align: center;
+        border: 2px solid var(--lime); border-radius: 16px; padding: 18px 16px 16px;
+        background: radial-gradient(340px 150px at 50% 0%, rgba(182,243,76,.24), rgba(0,0,0,.25));
+        box-shadow: 0 0 34px rgba(182,243,76,.3);
+      }
+      .verdict.show { display: block; animation: verdictIn .55s cubic-bezier(.2,1.8,.4,1); }
+      .verdict.lose { border-color: var(--red); background: radial-gradient(340px 150px at 50% 0%, rgba(255,77,77,.24), rgba(0,0,0,.25)); box-shadow: 0 0 34px rgba(255,77,77,.3); }
+      @keyframes verdictIn { from { transform: scale(.85) rotate(-2deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+      .verdict .v-label { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--lime); }
+      .verdict.lose .v-label { color: var(--red); }
+      .verdict .v-text { font-family: "Bungee", sans-serif; font-size: clamp(23px, 5.6vw, 32px); margin-top: 6px; line-height: 1.15; }
+      .verdict .v-sub { color: var(--muted); font-size: 14px; margin-top: 7px; line-height: 1.55; }
+      .verdict .v-sub b { color: var(--amber); }
+
+      /* ---------- ranking ---------- */
+      .tier-group { margin-top: 20px; }
+      .tier-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+      .tier-letter {
+        font-family: "Bungee", sans-serif; font-size: 24px; color: var(--tc);
+        text-shadow: 0 0 18px color-mix(in srgb, var(--tc) 65%, transparent); min-width: 74px;
+      }
+      .tier-desc { color: var(--muted); font-size: 13.5px; }
+      .tier-desc b { color: var(--ink); }
+      .rank-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+      .rank-row {
+        display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center;
+        background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));
+        border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px 10px 10px;
+      }
+      .rank-row .r-icon {
+        width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center;
+        color: color-mix(in srgb, var(--rc) 82%, white);
+        background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--rc) 40%, transparent), rgba(0,0,0,.3));
+        border: 1px solid color-mix(in srgb, var(--rc) 45%, transparent);
+      }
+      .rank-row .r-icon svg { width: 30px; height: 30px; }
+      .rank-row .r-name { font-weight: 700; font-size: 14.5px; line-height: 1.3; }
+      .rank-row .r-meta { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+      .rank-row .r-meta .owned { color: var(--lime); }
+      .rank-row .r-power { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 13.5px; color: var(--amber); text-align: right; white-space: nowrap; }
+      .rank-row.locked { opacity: .55; }
+      .rank-row.locked .r-name { color: var(--muted); }
+
+      footer { margin-top: 48px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.65; }
+      footer .stars { color: var(--amber); letter-spacing: .5em; font-size: 12px; }
+
+
+      /* ---------- layout com abas laterais (versão gratuita) ---------- */
+      .app { position: relative; z-index: 1; display: grid; grid-template-columns: 234px minmax(0, 1fr); align-items: start; }
+      .sidebar {
+        position: sticky; top: 0; height: 100dvh; z-index: 30;
+        display: flex; flex-direction: column; gap: 18px;
+        padding: 24px 16px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: rgba(9, 10, 28, .86); backdrop-filter: blur(12px);
+        border-right: 1px solid var(--line);
+      }
+      .side-brand { font-family: "Bungee", sans-serif; font-size: 19px; line-height: 1.25; }
+      .side-brand .hl { color: var(--amber); }
+      .side-brand .hl2 { color: var(--cyan); }
+      .free-badge {
+        display: inline-block; margin-top: 10px; color: #10240a; background: var(--lime);
+        font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 11px; letter-spacing: .08em;
+        padding: 4px 10px; border-radius: 999px; box-shadow: 0 0 14px rgba(182,243,76,.4);
+      }
+      .side-nav { display: grid; gap: 7px; }
+      .side-nav button {
+        display: flex; align-items: center; gap: 11px; width: 100%; min-height: 50px;
+        padding: 10px 13px; border-radius: 14px; cursor: pointer; text-align: left;
+        font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 15.5px;
+        color: var(--ink); background: rgba(255,255,255,.04); border: 1px solid transparent;
+        transition: background .15s, border-color .15s, color .15s;
+      }
+      .side-nav button .nav-num { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); }
+      .side-nav button:hover { background: rgba(255,255,255,.1); }
+      .side-nav button.active { background: rgba(255,183,3,.16); border-color: rgba(255,183,3,.55); color: var(--amber); }
+      .side-nav button.active .nav-num { color: var(--amber); }
+      .side-stats { margin-top: auto; display: grid; gap: 8px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--muted); }
+      .side-stats .stat { justify-content: space-between; }
+      main { width: 100%; max-width: 1180px; margin: 0 auto; padding: 28px 22px 56px; }
+      .view { display: none; }
+      .view.active { display: block; }
+      .view > .block:first-child, .view > section:first-child { margin-top: 6px; }
+      .console { position: static; max-width: 560px; margin: 0 auto; width: 100%; }
+      .reveal-grid { grid-template-columns: minmax(0, 360px); justify-content: center; }
+      .panel-card {
+        border: 1px solid var(--line); border-radius: 20px; padding: 20px;
+        background: linear-gradient(180deg, var(--panel2), var(--panel));
+        box-shadow: 0 20px 48px rgba(0,0,0,.42);
+      }
+      .panel-card h2 { font-family: "Bungee", sans-serif; font-weight: 400; font-size: clamp(19px, 3.6vw, 25px); margin: 0 0 8px; }
+      .panel-card h2 .accent { color: var(--amber); }
+      .panel-card h3 { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin: 20px 0 10px; }
+      .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 26px; align-items: start; }
+      .profile-grid { display: grid; grid-template-columns: minmax(320px, 560px) 1fr; gap: 20px; align-items: start; margin-top: 18px; }
+      .summary-name { font-family: "Bungee", sans-serif; font-size: clamp(21px, 4.4vw, 28px); color: var(--cyan); line-height: 1.2; overflow-wrap: anywhere; }
+      .summary-title { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--magenta); margin-top: 6px; }
+      .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; }
+      .summary-item { background: rgba(0,0,0,.26); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+      .summary-item small { display: block; font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+      .summary-item b { font-family: "IBM Plex Mono", monospace; font-size: 18px; color: var(--amber); }
+      .home-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .home-actions .btn-ghost { flex: 1 1 130px; }
+      .rank-feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+      .rank-feed li {
+        background: rgba(0,0,0,.26); border: 1px solid var(--line); border-radius: 13px;
+        padding: 11px 14px; font-size: 14px; line-height: 1.5; color: var(--muted);
+      }
+      .rank-feed li b { color: var(--ink); }
+      .rank-feed li .up { color: var(--lime); font-weight: 700; }
+      .rank-feed li .down { color: var(--red); font-weight: 700; }
+      .mini-rank { display: grid; gap: 7px; }
+      .mini-rank-row {
+        display: grid; grid-template-columns: 42px 1fr auto; gap: 10px; align-items: center;
+        padding: 9px 12px; border-radius: 12px; background: rgba(255,255,255,.045); border: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .mini-rank-row .pos { font-family: "Bungee", sans-serif; color: var(--amber); }
+      .mini-rank-row .pow { font-family: "IBM Plex Mono", monospace; font-weight: 700; color: var(--amber); white-space: nowrap; }
+      .mini-rank-row.you { border-color: rgba(182,243,76,.65); background: rgba(182,243,76,.1); }
+      .you-tag { font-family: "IBM Plex Mono", monospace; font-size: 9.5px; font-weight: 700; letter-spacing: .12em; background: var(--lime); color: #10240a; border-radius: 999px; padding: 2px 7px; margin-left: 7px; vertical-align: 2px; }
+      .profile-stats { display: grid; gap: 0; margin-top: 6px; }
+      .profile-stat { display: flex; justify-content: space-between; gap: 14px; padding: 11px 2px; border-bottom: 1px solid var(--line); font-size: 14.5px; color: var(--muted); }
+      .profile-stat:last-child { border-bottom: 0; }
+      .profile-stat b { color: var(--ink); font-family: "IBM Plex Mono", monospace; text-align: right; overflow-wrap: anywhere; }
+      .panel-note { color: var(--muted); font-size: 13.5px; line-height: 1.6; margin: 14px 0 0; }
+      .panel-note b { color: var(--lime); }
+
+      /* ---------- ranking de personagens ---------- */
+      .char-rank-list { display: grid; gap: 12px; margin-top: 18px; }
+      .char-row {
+        display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 14px; align-items: center;
+        border: 1px solid var(--line); border-radius: 18px; padding: 16px;
+        background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+      }
+      .char-row.you { border-color: rgba(182,243,76,.7); background: radial-gradient(420px 160px at 20% 0%, rgba(182,243,76,.16), rgba(0,0,0,.18)); box-shadow: 0 0 26px rgba(182,243,76,.18); }
+      .char-row.top1 { border-color: rgba(255,228,94,.7); }
+      .char-pos { font-family: "Bungee", sans-serif; font-size: 24px; color: var(--amber); text-align: center; text-shadow: 0 2px 0 #7a2b00; }
+      .char-row.you .char-pos { color: var(--lime); text-shadow: none; }
+      .char-name { font-family: "Bungee", sans-serif; font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
+      .char-title { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+      .char-weapons { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+      .char-weapons .cw { font-family: "IBM Plex Mono", monospace; font-size: 10px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; }
+      .char-weapons .cw b { color: var(--cyan); font-weight: 700; }
+      .char-side { text-align: right; display: grid; gap: 9px; justify-items: end; }
+      .char-power { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 17px; color: var(--amber); white-space: nowrap; }
+      .char-power small { display: block; font-size: 9.5px; letter-spacing: .16em; color: var(--muted); font-weight: 500; margin-bottom: 3px; }
+      .btn-challenge {
+        min-height: 44px; padding: 8px 18px; border-radius: 12px; cursor: pointer;
+        font-family: "Bungee", sans-serif; font-size: 13.5px; color: #fff;
+        background: linear-gradient(180deg, #ff6aa9, var(--magenta) 55%, #c2185b);
+        border: 0; box-shadow: 0 4px 0 #6d0f36; transition: transform .08s, box-shadow .08s, filter .2s;
+      }
+      .btn-challenge:hover { filter: brightness(1.08); }
+      .btn-challenge:active { transform: translateY(3px); box-shadow: 0 1px 0 #6d0f36; }
+
+      @media (max-width: 900px) {
+        .stage { grid-template-columns: 1fr; }
+        .console { position: static; }
+        .packs { grid-template-columns: 1fr; }
+        .pack p { min-height: 0; }
+      }
+      @media (max-width: 640px) {
+        main { padding: 20px 14px 44px; }
+        .marquee { font-size: 10px; letter-spacing: .16em; white-space: nowrap; }
+        .nav-chips { border-radius: 22px; position: static; }
+        .nav-chips a { padding: 7px 12px; font-size: 13px; }
+        .collection-grid { grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 12px; }
+        .card-flavor { min-height: 0; }
+        .card-name { min-height: 0; }
+        .arena { padding: 18px 14px; }
+        .fighters { grid-template-columns: 1fr 1fr; gap: 10px; }
+        .vs-badge { display: none; }
+        .fighter .hero-stage { width: 128px; height: 128px; }
+        .hand { grid-template-columns: 1fr; max-width: 340px; }
+        .rank-list { grid-template-columns: 1fr; }
+        .filters select { margin-left: 0; }
+        .reveal-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+      }
+      @media (max-width: 900px) {
+        .app { display: block; }
+        .sidebar {
+          height: auto; padding: 14px 14px 12px; border-right: 0; border-bottom: 1px solid var(--line);
+          gap: 12px;
+        }
+        .side-brand { font-size: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .free-badge { margin-top: 0; }
+        .side-nav { grid-template-columns: repeat(3, 1fr); }
+        .side-nav button { justify-content: center; min-height: 46px; padding: 8px 6px; font-size: 14px; }
+        .side-nav button .nav-num { display: none; }
+        .side-stats { display: none; }
+        .home-grid, .profile-grid { grid-template-columns: 1fr; }
+        main { padding: 20px 14px 48px; }
+      }
+      @media (max-width: 640px) {
+        .char-row { grid-template-columns: 44px minmax(0, 1fr); }
+        .char-side { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: center; justify-items: stretch; text-align: left; }
+        .char-power small { display: inline; margin-right: 8px; }
+        .summary-grid { grid-template-columns: 1fr 1fr; }
+        .side-nav button { font-size: 13.5px; }
+      }
+      /* ---------- animação de abertura de pacote ---------- */
+      .pack-overlay {
+        --rc: var(--amber); --pc: var(--amber);
+        position: fixed; inset: 0; z-index: 200; display: none;
+        overflow-y: auto; overscroll-behavior: contain;
+        background:
+          radial-gradient(760px 520px at 50% 38%, color-mix(in srgb, var(--rc) 26%, transparent), transparent 68%),
+          rgba(4, 5, 18, .93);
+        backdrop-filter: blur(7px);
+      }
+      .pack-overlay.open { display: block; animation: overlayIn .25s ease-out; }
+      @keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+      .pack-stage {
+        position: relative; min-height: 100dvh;
+        display: flex; flex-direction: column; align-items: center; justify-content: safe center;
+        gap: 14px; text-align: center;
+        padding: 58px 16px calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .pack-stage.stage-shake { animation: stageShake .5s ease-in-out; }
+      @keyframes stageShake {
+        0%, 100% { transform: translate(0, 0); }
+        18% { transform: translate(-7px, 3px) rotate(-.6deg); }
+        38% { transform: translate(6px, -3px) rotate(.6deg); }
+        58% { transform: translate(-4px, -2px); }
+        78% { transform: translate(3px, 2px); }
+      }
+      .pack-skip {
+        position: absolute; top: 14px; right: 14px; z-index: 5;
+        min-height: 44px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+        font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 14px;
+        color: var(--ink); background: rgba(255,255,255,.08); border: 1px solid var(--line);
+      }
+      .pack-skip:hover { background: rgba(255,255,255,.16); }
+      .burst-rays {
+        position: absolute; left: 50%; top: 46%; width: min(860px, 150vw); aspect-ratio: 1;
+        transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+        background: repeating-conic-gradient(from 0deg,
+          color-mix(in srgb, var(--rc) 34%, transparent) 0deg 7deg, transparent 7deg 16deg);
+        -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 66%);
+        mask-image: radial-gradient(circle, #000 0%, transparent 66%);
+        opacity: 0; transition: opacity .45s;
+        animation: raysSpin 16s linear infinite;
+      }
+      @keyframes raysSpin { to { rotate: 360deg; } }
+      .pack-overlay.rays-on .burst-rays { opacity: .35; }
+      .pack-overlay.rays-on.rarity-4 .burst-rays { opacity: .6; }
+      .pack-overlay.rays-on.rarity-5 .burst-rays { opacity: .85; }
+      .pack-overlay.rays-on.rarity-6 .burst-rays { opacity: 1; }
+      .pack-flash {
+        position: fixed; inset: 0; z-index: 4; pointer-events: none;
+        background: radial-gradient(circle at 50% 45%, #fff, color-mix(in srgb, var(--rc) 55%, #fff) 55%, transparent 78%);
+        opacity: 0;
+      }
+      .pack-flash.flashing { animation: packFlash .55s ease-out; }
+      .pack-overlay.rarity-5 .pack-flash.flashing,
+      .pack-overlay.rarity-6 .pack-flash.flashing { animation-duration: .85s; }
+      @keyframes packFlash { 0% { opacity: 0; } 18% { opacity: .95; } 100% { opacity: 0; } }
+
+      .reveal-banner {
+        position: relative; z-index: 2; min-height: 40px;
+        font-family: "Bungee", sans-serif; font-size: clamp(24px, 6.4vw, 40px); line-height: 1.12;
+        color: var(--rc); opacity: 0; transform: scale(.6) rotate(-3deg);
+        text-shadow: 0 3px 0 rgba(0,0,0,.55), 0 0 30px color-mix(in srgb, var(--rc) 75%, transparent);
+      }
+      .reveal-banner.show { animation: bannerPop .55s cubic-bezier(.2,1.9,.4,1) forwards; }
+      .pack-overlay.rarity-6 .reveal-banner { font-size: clamp(27px, 7.4vw, 46px); }
+      @keyframes bannerPop {
+        0% { opacity: 0; transform: scale(.55) rotate(-4deg); }
+        70% { opacity: 1; transform: scale(1.12) rotate(1.5deg); }
+        100% { opacity: 1; transform: scale(1) rotate(-1deg); }
+      }
+
+      .pack-arena {
+        position: relative; z-index: 2; display: grid; place-items: center;
+        width: min(340px, 90vw);
+      }
+      .card-glow {
+        grid-area: 1 / 1; width: 130%; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+        background: radial-gradient(circle, color-mix(in srgb, var(--rc) 52%, transparent), transparent 66%);
+        opacity: 0; transition: opacity .5s;
+      }
+      .pack-overlay.revealed .card-glow { opacity: .55; animation: glowPulse 1.8s ease-in-out infinite alternate; }
+      .pack-overlay.revealed.rarity-5 .card-glow,
+      .pack-overlay.revealed.rarity-6 .card-glow { opacity: .95; }
+      @keyframes glowPulse { from { transform: scale(.94); } to { transform: scale(1.06); } }
+
+      /* pacote de foil fechado, pulsando */
+      .foil-pack {
+        grid-area: 1 / 1; position: relative; width: min(238px, 68vw); height: 336px;
+        border: 0; padding: 0; background: none; cursor: pointer;
+        font-family: "Chakra Petch", sans-serif; color: var(--ink);
+        filter: drop-shadow(0 22px 34px rgba(0,0,0,.6)) drop-shadow(0 0 26px color-mix(in srgb, var(--pc) 55%, transparent));
+        animation: packPulse 1.55s ease-in-out infinite;
+        -webkit-tap-highlight-color: transparent;
+      }
+      @keyframes packPulse {
+        0%, 100% { transform: scale(1) rotate(-1.1deg); }
+        50% { transform: scale(1.045) rotate(1.1deg); }
+      }
+      .foil-pack:focus-visible { outline: 3px solid var(--pc); outline-offset: 6px; border-radius: 20px; }
+      .foil-strip, .foil-body {
+        position: absolute; left: 0; right: 0; display: block; overflow: hidden;
+        background:
+          repeating-linear-gradient(115deg, rgba(255,255,255,.13) 0 9px, transparent 9px 20px),
+          radial-gradient(220px 170px at 50% 30%, color-mix(in srgb, var(--pc) 58%, transparent), transparent 70%),
+          linear-gradient(165deg, #262a63, #10122e 72%);
+        border: 2px solid var(--pc);
+      }
+      .foil-strip {
+        top: 0; height: 42px; border-radius: 16px 16px 0 0; border-bottom: 0;
+        clip-path: polygon(0 0, 100% 0, 100% 72%, 94% 100%, 88% 72%, 82% 100%, 76% 72%, 70% 100%, 64% 72%, 58% 100%, 52% 72%, 46% 100%, 40% 72%, 34% 100%, 28% 72%, 22% 100%, 16% 72%, 10% 100%, 5% 72%, 0 100%);
+      }
+      .foil-body {
+        top: 40px; bottom: 0; border-radius: 4px 4px 18px 18px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+        padding: 18px 16px 22px;
+      }
+      .foil-body::before {
+        content: ""; position: absolute; left: 10px; right: 10px; top: 7px;
+        border-top: 2px dashed rgba(255,255,255,.55);
+      }
+      .foil-shine {
+        position: absolute; inset: -20% -60%; pointer-events: none;
+        background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.34) 50%, transparent 58%);
+        animation: foilShine 2.1s ease-in-out infinite;
+      }
+      @keyframes foilShine { 0% { transform: translateX(-55%); } 55%, 100% { transform: translateX(55%); } }
+      .foil-icon { color: var(--pc); display: grid; place-items: center; }
+      .foil-icon svg { width: 86px; height: 86px; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--pc) 80%, transparent)); }
+      .foil-name { font-family: "Bungee", sans-serif; font-size: 21px; line-height: 1.2; text-wrap: balance; }
+      .foil-sub {
+        font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 700;
+        letter-spacing: .16em; text-transform: uppercase; color: var(--pc);
+        border: 1px solid color-mix(in srgb, var(--pc) 60%, transparent);
+        border-radius: 999px; padding: 4px 12px; background: rgba(0,0,0,.3);
+      }
+      .foil-pack.tearing { animation: none; pointer-events: none; }
+      .foil-pack.tearing .foil-strip { animation: stripFly .55s ease-out forwards; }
+      .foil-pack.tearing .foil-body { animation: bodyCrumple .6s ease-in forwards; }
+      @keyframes stripFly {
+        to { transform: translate(90px, -120px) rotate(38deg); opacity: 0; }
+      }
+      @keyframes bodyCrumple {
+        35% { transform: scale(1.04, .94) rotate(-2deg); opacity: 1; }
+        100% { transform: translateY(90px) scale(.86, .7) rotate(5deg); opacity: 0; }
+      }
+      .foil-pack.gone { display: none; }
+      .pack-hint {
+        position: relative; z-index: 2; min-height: 24px; margin: 0;
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em;
+        text-transform: uppercase; color: var(--muted);
+        animation: hintBlink 1.55s ease-in-out infinite;
+      }
+      @keyframes hintBlink { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+      .pack-hint.hidden { visibility: hidden; animation: none; }
+
+      /* carta de costas -> flip 3D */
+      .flip-wrap {
+        grid-area: 1 / 1; width: min(318px, 86vw); perspective: 1150px;
+        opacity: 0; transform: translateY(84px) scale(.8) rotate(-3deg);
+        pointer-events: none;
+      }
+      .flip-wrap.out { animation: cardRise .55s cubic-bezier(.2,1.45,.4,1) forwards; pointer-events: auto; }
+      @keyframes cardRise {
+        0% { opacity: 0; transform: translateY(90px) scale(.78) rotate(-4deg); }
+        100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+      }
+      .flip-inner {
+        position: relative; transform-style: preserve-3d;
+        transition: transform .78s cubic-bezier(.3,.65,.3,1.12);
+      }
+      .flip-wrap.flipped .flip-inner { transform: rotateY(180deg); }
+      .flip-wrap.instant .flip-inner { transition: none; }
+      .flip-wrap.instant.out { animation: none; opacity: 1; transform: none; }
+      .face-back {
+        position: absolute; inset: 0; border-radius: 16px;
+        backface-visibility: hidden; -webkit-backface-visibility: hidden;
+        border: 2px solid var(--rc); overflow: hidden;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+        background:
+          radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--rc) 46%, transparent), transparent 64%),
+          repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 9px, transparent 9px 18px),
+          linear-gradient(170deg, #23265c, #0d0f28 74%);
+        box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 26px color-mix(in srgb, var(--rc) 45%, transparent);
+      }
+      .face-back .back-star {
+        font-family: "Bungee", sans-serif; font-size: 76px; line-height: 1; color: var(--rc);
+        text-shadow: 0 0 30px color-mix(in srgb, var(--rc) 85%, transparent);
+        border: 3px dashed color-mix(in srgb, var(--rc) 65%, transparent);
+        border-radius: 50%; width: 128px; height: 128px; display: grid; place-items: center;
+      }
+      .face-back .back-word {
+        font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 700;
+        letter-spacing: .3em; text-transform: uppercase; color: var(--muted);
+      }
+      .flip-wrap.charging .face-back { animation: backCharge .42s ease-in-out infinite alternate; }
+      @keyframes backCharge {
+        from { box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 18px color-mix(in srgb, var(--rc) 40%, transparent); }
+        to { box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 58px color-mix(in srgb, var(--rc) 90%, transparent); }
+      }
+      .face-front {
+        position: relative; border-radius: 16px;
+        transform: rotateY(180deg);
+        backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      }
+      .face-front::after {
+        content: ""; position: absolute; inset: 0; border-radius: 16px; pointer-events: none;
+        background: linear-gradient(105deg, transparent 43%, rgba(255,255,255,.42) 50%, transparent 57%);
+        background-size: 280% 100%; background-position: 125% 0;
+      }
+      .pack-overlay.revealed .face-front::after { animation: cardShine 1.05s ease-out .15s forwards; }
+      @keyframes cardShine { to { background-position: -125% 0; } }
+      .pack-overlay.revealed .pack-hint { display: none; }
+      .face-front .card { margin: 0; }
+
+      /* partículas da explosão */
+      .particles { position: absolute; left: 50%; top: 44%; z-index: 3; pointer-events: none; }
+      .particle {
+        position: absolute; left: 0; top: 0; display: block;
+        width: var(--size, 8px); height: var(--size, 8px);
+        background: var(--pcolor, var(--rc)); opacity: 0;
+        animation: particleFly var(--dur, .9s) cubic-bezier(.15,.7,.35,1) forwards;
+      }
+      .particle.round { border-radius: 50%; }
+      .particle.star { clip-path: polygon(50% 0, 62% 36%, 100% 38%, 69% 60%, 80% 100%, 50% 76%, 20% 100%, 31% 60%, 0 38%, 38% 36%); }
+      @keyframes particleFly {
+        0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(1); }
+        100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(.25); }
+      }
+
+      /* placa com nome, nível e poder + ações */
+      .reveal-plate {
+        position: relative; z-index: 2; display: none; opacity: 0; transform: translateY(16px) scale(.94);
+        pointer-events: none; max-width: min(480px, 92vw);
+      }
+      .reveal-plate.show { display: block; animation: plateIn .5s cubic-bezier(.2,1.6,.4,1) forwards; pointer-events: auto; }
+      @keyframes plateIn { to { opacity: 1; transform: none; } }
+      .reveal-name {
+        font-family: "Bungee", sans-serif; font-size: clamp(20px, 5.4vw, 28px); line-height: 1.2;
+        text-wrap: balance; text-shadow: 0 2px 0 rgba(0,0,0,.5), 0 0 22px color-mix(in srgb, var(--rc) 55%, transparent);
+      }
+      .reveal-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 11px; }
+      .reveal-chip {
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 700;
+        letter-spacing: .08em; color: var(--ink);
+        border: 1px solid color-mix(in srgb, var(--rc) 65%, transparent);
+        background: rgba(0,0,0,.42); border-radius: 999px; padding: 6px 14px;
+      }
+      .reveal-chip b { color: var(--rc); }
+      .reveal-chip.new-chip { color: #2a1500; background: var(--amber); border-color: var(--amber); }
+      .reveal-chip.new-chip b { color: #2a1500; }
+      .reveal-actions {
+        position: relative; z-index: 2; display: none; flex-wrap: wrap; justify-content: center; gap: 10px;
+        opacity: 0; transform: translateY(14px); pointer-events: none;
+      }
+      .reveal-actions.show { display: flex; animation: plateIn .5s ease-out .08s forwards; pointer-events: auto; }
+      .reveal-actions .btn-open { width: auto; padding: 0 26px; }
+      .reveal-actions .btn-ghost { min-width: 150px; }
+
+      /* ---------- proporção de tela da animação ----------
+         A cena ocupa exatamente a área visível (svh/dvh, sem corte da barra
+         do navegador) e nunca rola: banner em cima, pacote/carta no meio
+         escalando pela menor dimensão disponível na proporção 5:7 de carta
+         colecionável, e placa + botões sempre visíveis embaixo. */
+      .pack-overlay {
+        overflow: hidden;
+        height: 100vh; height: 100svh; height: 100dvh;
+      }
+      .pack-stage {
+        height: 100%; min-height: 0;
+        display: grid;
+        grid-template-areas: "banner" "arena" "info";
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        justify-items: center;
+        gap: clamp(6px, 1.6dvh, 14px);
+        padding:
+          calc(54px + env(safe-area-inset-top, 0px))
+          calc(14px + env(safe-area-inset-right, 0px))
+          calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))
+          calc(14px + env(safe-area-inset-left, 0px));
+      }
+      .pack-skip {
+        top: calc(10px + env(safe-area-inset-top, 0px));
+        right: calc(12px + env(safe-area-inset-right, 0px));
+        min-height: 40px; padding: 7px 16px;
+      }
+      .burst-rays { top: 50%; width: min(860px, 150vmin); }
+      .reveal-banner {
+        grid-area: banner; align-self: center;
+        max-width: 100%; min-height: 1.15em; white-space: nowrap;
+        font-size: clamp(19px, min(6.2vw, 5dvh), 40px);
+      }
+      .pack-overlay.rarity-6 .reveal-banner { font-size: clamp(20px, min(6.8vw, 5.4dvh), 46px); }
+
+      .pack-arena {
+        grid-area: arena;
+        width: 100%; height: 100%; min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+        container-type: size;
+      }
+      .card-glow {
+        justify-self: center; align-self: center;
+        width: min(560px, 130vmin); width: min(560px, 150cqw, 150cqh);
+      }
+      .particles { top: 50%; }
+
+      /* pacote e carta: largura limitada por largura E altura da arena */
+      .foil-pack {
+        width: min(252px, 84vw, 58dvh);
+        width: min(252px, 84cqw, calc(96cqh * 5 / 7));
+        height: auto; aspect-ratio: 5 / 7;
+      }
+      .foil-strip { height: 12.5%; }
+      .foil-body { top: 11.8%; padding: 6% 7% 8%; gap: 8px; gap: clamp(4px, 2.4cqmin, 8px); }
+      .foil-icon svg { width: 86px; height: 86px; width: min(86px, 30cqmin); height: auto; aspect-ratio: 1; }
+      .foil-name { font-size: 21px; font-size: clamp(15px, 7.4cqmin, 21px); }
+      .foil-sub { font-size: 11.5px; font-size: clamp(9px, 3.8cqmin, 11.5px); padding: 4px 10px; white-space: nowrap; }
+
+      .flip-wrap {
+        width: min(330px, 90vw, 62dvh);
+        width: min(330px, 94cqw, calc(98cqh * 5 / 7));
+        aspect-ratio: 5 / 7; max-height: 100%;
+      }
+      .flip-inner { height: 100%; }
+      .face-front { position: absolute; inset: 0; }
+      .face-back .back-star {
+        width: 128px; height: 128px;
+        width: min(128px, 44cqmin); height: auto; aspect-ratio: 1;
+        font-size: 76px; font-size: clamp(42px, 26cqmin, 76px);
+      }
+      .face-back .back-word { font-size: 11px; font-size: clamp(9px, 3.6cqmin, 11px); }
+
+      /* a carta preenche o flip 5:7 e o conteúdo escala junto */
+      .face-front .card {
+        height: 100%; display: flex; flex-direction: column;
+        padding: 12px; padding: clamp(8px, 3.4cqmin, 12px);
+      }
+      .face-front .card-top, .face-front .card-name, .face-front .card-origin,
+      .face-front .card-flavor, .face-front .card-foot { flex: none; }
+      .face-front .rarity-tag { font-size: 9.5px; font-size: clamp(8.5px, 3cqmin, 9.5px); }
+      .face-front .tier-tag { font-size: 13px; font-size: clamp(11px, 4cqmin, 13px); }
+      .face-front .card-art {
+        flex: 1 1 auto; min-height: 0; height: auto;
+        margin: 9px 0 8px; margin: clamp(6px, 2.6cqmin, 9px) 0 clamp(5px, 2.2cqmin, 8px);
+      }
+      .face-front .card-art svg { width: 76px; height: 76px; width: min(76px, 27cqmin); height: auto; aspect-ratio: 1; }
+      .face-front .count-badge { font-size: 11.5px; font-size: clamp(9.5px, 3.4cqmin, 11.5px); }
+      .face-front .equipped-badge { font-size: 10px; font-size: clamp(8.5px, 3cqmin, 10px); }
+      .face-front .special-rank { font-size: 10px; font-size: clamp(8.5px, 3cqmin, 10px); }
+      .face-front .card-name { min-height: 0; font-size: 15px; font-size: clamp(13px, 5.4cqmin, 15.5px); }
+      .face-front .card-origin { font-size: 10px; font-size: clamp(8.5px, 3.2cqmin, 10px); }
+      .face-front .card-flavor {
+        min-height: 0; margin-top: 6px; line-height: 1.4;
+        font-size: 12px; font-size: clamp(10.5px, 3.9cqmin, 12px);
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .face-front .card-foot {
+        margin-top: 9px; padding-top: 9px;
+        margin-top: clamp(6px, 2.6cqmin, 9px); padding-top: clamp(6px, 2.6cqmin, 9px);
+      }
+      .face-front .card-power { font-size: 14.5px; font-size: clamp(12.5px, 4.8cqmin, 14.5px); }
+      .face-front .effect-tag { font-size: 10px; font-size: clamp(8.5px, 3.2cqmin, 10px); padding: 3px 7px; }
+
+      /* placa + botões: espaço reservado desde o pacote fechado,
+         para a carta não mudar de tamanho no meio da animação */
+      .pack-info {
+        grid-area: info;
+        width: min(560px, 100%); min-height: 186px;
+        display: grid; justify-items: center; align-content: center; gap: 10px;
+        container-type: inline-size;
+      }
+      .pack-hint { min-height: 0; text-align: center; font-size: clamp(11px, 3.6vw, 13px); }
+      .reveal-plate { width: 100%; max-width: 100%; }
+      .reveal-name { font-size: clamp(18px, 5.4vw, 27px); font-size: clamp(17px, 6.4cqi, 27px); }
+      .reveal-chips { margin-top: 8px; gap: 6px; }
+      .reveal-chip { font-size: 11.5px; font-size: clamp(10.5px, 3.5cqi, 12.5px); padding: 5px 10px; }
+      .reveal-actions { width: 100%; flex-wrap: nowrap; gap: 10px; }
+      .reveal-actions .btn-open {
+        flex: 1 1 0; min-width: 0; width: auto; min-height: 52px;
+        padding: 6px 10px; line-height: 1.15;
+        font-size: 14px; font-size: clamp(12.5px, 4.2cqi, 16px);
+      }
+      .reveal-actions .btn-ghost {
+        flex: 1 1 0; min-width: 0; min-height: 52px; padding: 6px 10px;
+        font-size: 14px; font-size: clamp(13px, 4cqi, 15px);
+      }
+
+      /* telas baixas em retrato: cena mais compacta, tudo continua visível */
+      @media (orientation: portrait) and (max-height: 680px) {
+        .pack-stage {
+          gap: 6px;
+          padding-top: calc(48px + env(safe-area-inset-top, 0px));
+          padding-bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+        .reveal-banner { font-size: clamp(18px, min(6vw, 4.6dvh), 32px); }
+        .pack-overlay.rarity-6 .reveal-banner { font-size: clamp(18px, min(6.4vw, 4.8dvh), 34px); }
+        .pack-info { min-height: 172px; gap: 8px; }
+        .reveal-actions .btn-open, .reveal-actions .btn-ghost { min-height: 48px; }
+      }
+      @media (max-width: 380px) {
+        .pack-stage {
+          padding-left: calc(10px + env(safe-area-inset-left, 0px));
+          padding-right: calc(10px + env(safe-area-inset-right, 0px));
+        }
+        .pack-info { min-height: 178px; }
+        .reveal-chip { padding: 4px 8px; }
+      }
+
+      /* carta muito baixa: texto secundário sai, arte e poder ficam */
+      @container (max-height: 330px) {
+        .face-front .card-flavor { -webkit-line-clamp: 2; }
+      }
+      @container (max-height: 260px) {
+        .face-front .card-flavor, .face-front .card-origin { display: none; }
+      }
+
+      /* paisagem baixa (celular deitado): carta à esquerda, placa e botões à direita */
+      @media (orientation: landscape) and (max-height: 560px) {
+        .pack-stage {
+          grid-template-areas: "banner banner" "arena info";
+          grid-template-columns: minmax(0, 1.12fr) minmax(228px, .88fr);
+          grid-template-rows: auto minmax(0, 1fr);
+          column-gap: clamp(12px, 3vw, 28px);
+          padding-top: calc(48px + env(safe-area-inset-top, 0px));
+          padding-bottom: calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        }
+        .reveal-banner { font-size: clamp(18px, min(4vw, 7dvh), 34px); }
+        .pack-overlay.rarity-6 .reveal-banner { font-size: clamp(18px, min(4.4vw, 7.4dvh), 36px); }
+        .pack-info {
+          width: min(420px, 100%); min-height: 0; height: 100%;
+          align-self: stretch;
+        }
+        .reveal-name { font-size: clamp(16px, 7cqi, 24px); }
+        .reveal-actions { width: min(360px, 100%); flex-direction: column; }
+        .reveal-actions .btn-open, .reveal-actions .btn-ghost {
+          flex: none; width: 100%; min-height: 48px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ring, .card.new-card, .verdict.show, .hero-stage.shake,
+        .pack-overlay.open, .pack-stage.stage-shake, .burst-rays, .pack-flash.flashing,
+        .reveal-banner.show, .foil-pack, .foil-shine, .pack-hint,
+        .foil-pack.tearing .foil-strip, .foil-pack.tearing .foil-body,
+        .flip-wrap.out, .flip-wrap.charging .face-back, .particle,
+        .pack-overlay.revealed .card-glow, .pack-overlay.revealed .face-front::after,
+        .reveal-plate.show, .reveal-actions.show { animation: none; }
+        .flip-inner { transition: none; }
+        .flip-wrap.out { opacity: 1; transform: none; }
+        .reveal-banner.show, .reveal-plate.show, .reveal-actions.show { opacity: 1; transform: none; }
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="side-brand">Arsenal <span class="hl">impossível</span> <span class="hl2">de cartas</span><br /><span class="free-badge">100% GRÁTIS</span></div>
+        <nav class="side-nav" aria-label="Abas do jogo">
+          <button type="button" data-view="inicio" class="active" aria-selected="true"><span class="nav-num">01</span>Menu inicial</button>
+          <button type="button" data-view="pacotes" aria-selected="false"><span class="nav-num">02</span>Pacotes</button>
+          <button type="button" data-view="perfil" aria-selected="false"><span class="nav-num">03</span>Perfil</button>
+          <button type="button" data-view="colecao" aria-selected="false"><span class="nav-num">04</span>Coleção</button>
+          <button type="button" data-view="arena" aria-selected="false"><span class="nav-num">05</span>Arena</button>
+          <button type="button" data-view="ranking" aria-selected="false"><span class="nav-num">06</span>Ranking</button>
+        </nav>
+        <div class="side-stats">
+          <span class="stat">Pontos <b id="sidePoints">0</b></span>
+          <span class="stat">Cartas <b id="sideCards">0/165</b></span>
+          <span class="stat">Novo pacote <b data-cooldown-short>Liberado</b></span>
+        </div>
+      </aside>
+      <main>
+        <section class="view active" id="view-inicio" aria-label="Menu inicial">
+<div class="marquee">Sessão da meia-noite · entrada liberada</div>
+      <h1>Arsenal <span class="hl">impossível</span> <span class="hl2">de cartas</span></h1>
+      <p class="subtitle">
+        Abra <strong>1 pacote gratuito de 1 carta a cada 24 horas</strong>, colecione <strong>165 armas, artefatos e poderes-arma de anime, mitologia e animação</strong>,
+        equipe até <strong>12 no seu personagem</strong> e caia na porrada na arena contra os personagens do ranking.
+        No topo de tudo fica a <strong>categoria especial: as 10 mais fortes</strong>, de poder 90 a 100.
+      </p>
+
+      <div class="stats-bar">
+        <span class="stat"><span class="coin-dot" aria-hidden="true"></span> Pontos: <b id="statCoins">0</b></span>
+        <span class="stat">Cartas descobertas: <b id="statCards">0/0</b></span>
+        <span class="stat">Vitórias na arena: <b id="statWins">0</b></span>
+        <span class="stat">Pacotes abertos: <b id="statPacks">0</b></span>
+      </div>
+
+      <div class="pack-cooldown compact" data-cooldown>
+        <div class="cooldown-main">
+          <div class="cooldown-label" data-cooldown-label>Pacote gratuito liberado</div>
+          <div class="cooldown-timer" data-cooldown-timer role="timer">Liberado agora</div>
+          <p class="cooldown-text" data-cooldown-text>Seu primeiro pacote é imediato. Depois de abrir, o próximo só libera em <b>24 horas</b>.</p>
+        </div>
+        <div class="cooldown-when" data-cooldown-when>1 carta grátis esperando você</div>
+      </div>
+
+                <div class="home-grid">
+            <article class="panel-card">
+              <h2>Seu <span class="accent">personagem</span></h2>
+              <div class="summary-name" id="homeName">Herói Sem Nome</div>
+              <div class="summary-title" id="homeTitle">Aventureiro de bairro</div>
+              <div class="summary-grid">
+                <div class="summary-item"><small>Poder total</small><b id="homePower">0</b></div>
+                <div class="summary-item"><small>Ranking</small><b id="homeRank">—</b></div>
+                <div class="summary-item"><small>Armas equipadas</small><b id="homeEquipped">0/12</b></div>
+                <div class="summary-item"><small>Cartas descobertas</small><b id="homeCards">0/165</b></div>
+                <div class="summary-item"><small>Vitórias na arena</small><b id="homeWins">0</b></div>
+                <div class="summary-item"><small>Pacotes abertos</small><b id="homePacks">0</b></div>
+              </div>
+              <div class="home-actions">
+                <button class="btn-ghost" type="button" data-goto="pacotes">Abrir pacotes</button>
+                <button class="btn-ghost" type="button" data-goto="arena">Ir para a arena</button>
+                <button class="btn-ghost" type="button" data-goto="perfil">Ver perfil</button>
+              </div>
+            </article>
+            <article class="panel-card">
+              <h2>Atualizações do <span class="accent">ranking</span></h2>
+              <ul class="rank-feed" id="rankFeed" aria-live="polite"></ul>
+              <h3>Top do ranking de personagens</h3>
+              <div class="mini-rank" id="homeRankPreview"></div>
+              <div class="home-actions" style="margin-top:16px">
+                <button class="btn-ghost" type="button" data-goto="ranking">Ver ranking completo</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-pacotes" aria-label="Pacotes">
+<section aria-label="Pacotes de cartas" id="pacotes">
+          <div class="block-head">
+            <h2>Pacotes <span class="accent">de cartas</span></h2>
+            <p class="hint">Cada pacote revela <strong>exatamente 1 carta</strong> e é <strong>grátis</strong>. Depois de abrir um pacote, <strong>todos ficam bloqueados por 24 horas</strong>. Cópias repetidas fundem na carta: <strong>+5% de força por cópia</strong> (até +25%). Até o Top 10 especial pode cair, mas é raro.</p>
+          </div>
+
+          <div class="pack-cooldown" data-cooldown>
+            <div class="cooldown-main">
+              <div class="cooldown-label" data-cooldown-label>Pacote gratuito liberado</div>
+              <div class="cooldown-timer" data-cooldown-timer role="timer">Liberado agora</div>
+              <p class="cooldown-text" data-cooldown-text>Seu primeiro pacote é imediato: escolha um pacote e abra 1 carta grátis. Depois dessa abertura, todos os pacotes ficam bloqueados por <b>24 horas</b>.</p>
+            </div>
+            <div class="cooldown-when" data-cooldown-when>1 carta grátis esperando você</div>
+          </div>
+
+          <div class="packs" id="packsRow"></div>
+
+          <div class="reveal-zone" id="revealZone">
+            <div class="reveal-empty" id="revealEmpty">
+              <b>Nenhum pacote aberto ainda nesta rodada.</b>
+              Você já começa com um kit inicial na coleção. Abra um pacote grátis de 1 carta e veja a sorte trabalhar.
+            </div>
+            <div class="reveal-grid" id="revealGrid"></div>
+          </div>
+        </section>
+        </section>
+
+        <section class="view" id="view-perfil" aria-label="Perfil">
+          <div class="block-head">
+            <h2>Perfil <span class="accent">do personagem</span></h2>
+            <p class="hint">Nome editável, até <strong>12 armas equipadas</strong>, poder total e título. Equipe armas na coleção para subir no ranking de personagens.</p>
+          </div>
+          <div class="profile-grid">
+<section class="console" aria-label="Seu personagem">
+          <div class="hero-name-row">
+            <input class="hero-name" id="heroName" type="text" value="Herói Sem Nome" maxlength="24" aria-label="Nome do personagem" />
+          </div>
+          <div class="hero-title">Título atual: <b id="heroTitle">Aventureiro de bairro</b></div>
+
+          <div class="hero-stage" id="heroStage" aria-hidden="true">
+            <div class="aura"></div>
+            <div class="ring r1"></div>
+            <div class="ring r2"></div>
+            <svg class="hero-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <path d="M50 6 L74 30 L80 88 Q50 97 20 88 L26 30 Z" fill="#23265c" stroke="#4a4f9e" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M50 12 L66 30 L50 44 L34 30 Z" fill="#14163a"/>
+              <circle cx="50" cy="33" r="13" fill="#0b0c24"/>
+              <circle class="eyes" cx="45" cy="33" r="2.4"/>
+              <circle class="eyes" cx="55" cy="33" r="2.4"/>
+              <path d="M34 58 Q50 66 66 58 L68 74 Q50 82 32 74 Z" fill="#ffb703" opacity=".9"/>
+              <path d="M26 34 L12 66 M74 34 L88 66" stroke="#4a4f9e" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="50" cy="52" r="4.5" fill="#2ee6e6"/>
+            </svg>
+          </div>
+
+          <div class="slots-label">Armas equipadas: <b id="slotCount">0 de 12</b></div>
+          <div class="slots-grid" id="slotsGrid" aria-label="Espaços de armas equipadas"></div>
+
+          <div class="power-row">
+            <span class="power-label">Poder total</span>
+            <span class="power-num" id="powerNum">0</span>
+          </div>
+          <div class="meter" id="meter" role="meter" aria-label="Poder total do personagem" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="meter-fill" id="meterFill"></div>
+          </div>
+          <p class="synergy" id="synergyText"></p>
+
+          <div class="console-actions">
+            <button class="btn-ghost" id="btnAutoEquip" type="button">Equipar as 12 mais fortes</button>
+            <button class="btn-ghost" id="btnClearEquip" type="button">Tirar tudo</button>
+          </div>
+        </section>
+
+                    <article class="panel-card">
+              <h2>Estatísticas <span class="accent">da coleção</span></h2>
+              <div class="profile-stats" id="profileStats"></div>
+              <p class="panel-note">Cada vitória na arena soma <b>+15.000 de bônus</b> ao seu poder no ranking de personagens. Equipar armas mais fortes também faz você subir de posição.</p>
+              <div class="home-actions" style="margin-top:16px">
+                <button class="btn-ghost" type="button" data-goto="colecao">Equipar armas</button>
+                <button class="btn-ghost" type="button" data-goto="ranking">Ver meu ranking</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-colecao" aria-label="Coleção">
+<section class="special-section" id="especial">
+        <div class="block-head">
+          <h2>★ Categoria especial — Top 10 absoluto</h2>
+          <p class="hint">As <strong>10 armas mais fortes da lista</strong>, separadas das categorias comuns: poder de <strong>90 a 100</strong>, nível 9–10. Elas saem dos pacotes como qualquer carta — só que bem mais raramente. Toque numa que você já tem para equipar.</p>
+        </div>
+        <div class="top10-grid" id="top10Grid"></div>
+      </section>
+
+      <section class="block" id="colecao">
+        <div class="block-head">
+          <h2>Sua <span class="accent">coleção</span></h2>
+          <p class="hint">Toque numa carta para <strong>equipar ou tirar</strong> do personagem (máximo de 12 armas). Cada carta mostra <strong>nível (1–10) e poder (1–100)</strong> da lista. As 10 especiais ficam só no filtro <strong>★ Especial</strong>.</p>
+        </div>
+        <div class="filters" id="filters">
+          <button class="chip active" type="button" data-origin="all">Todas</button>
+          <button class="chip" type="button" data-origin="anime">Anime</button>
+          <button class="chip" type="button" data-origin="mito">Mitologia</button>
+          <button class="chip" type="button" data-origin="pop">Filmes &amp; Animação</button>
+          <button class="chip chip-special" type="button" data-origin="especial">★ Especial · Top 10</button>
+          <select id="sortSelect" aria-label="Ordenar coleção">
+            <option value="power-desc">Mais fortes primeiro</option>
+            <option value="power-asc">Mais fracas primeiro</option>
+            <option value="rarity">Por raridade</option>
+            <option value="name">Por nome</option>
+          </select>
+        </div>
+        <div class="collection-grid" id="collectionGrid"></div>
+        <div class="collection-empty" id="collectionEmpty" hidden>
+          Nenhuma carta dessa origem ainda. Abra seu pacote grátis de 1 carta na aba Pacotes quando ele estiver liberado e volte aqui.
+        </div>
+      </section>
+
+              </section>
+
+        <section class="view" id="view-arena" aria-label="Arena">
+<section class="block" id="arena">
+        <div class="block-head">
+          <h2>Arena <span class="accent">de combate</span></h2>
+          <p class="hint">Desafie um personagem do <strong>ranking</strong> — ou sorteie um oponente perto da sua posição. Cada um vem com 12 armas próprias. A cada turno, escolha <strong>1 das 3 armas sorteadas</strong> da sua mão para atacar — efeitos como crítico, vampiro, atordoar e a vingança ×7 da Marca de Caim fazem a diferença. Vencer rende <strong>pontos do jogo</strong> e bônus de poder no ranking.</p>
+        </div>
+
+        <div class="arena">
+          <div class="difficulty-row" id="difficultyRow" role="group" aria-label="Dificuldade do oponente">
+            <button class="chip" type="button" data-diff="treino">Treino · 120 pontos</button>
+            <button class="chip active" type="button" data-diff="heroi">Herói · 300 pontos</button>
+            <button class="chip" type="button" data-diff="lenda">Lenda · 650 pontos</button>
+            <button class="chip" type="button" data-diff="impossivel">Impossível · 1.500 pontos</button>
+          </div>
+
+          <div class="fighters">
+            <div class="fighter" id="fighterYou">
+              <div class="hero-stage" id="youStage" aria-hidden="true">
+                <div class="aura"></div>
+                <div class="ring r1"></div>
+                <svg class="hero-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                  <path d="M50 6 L74 30 L80 88 Q50 97 20 88 L26 30 Z" fill="#23265c" stroke="#4a4f9e" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M50 12 L66 30 L50 44 L34 30 Z" fill="#14163a"/>
+                  <circle cx="50" cy="33" r="13" fill="#0b0c24"/>
+                  <circle class="eyes" cx="45" cy="33" r="2.4"/>
+                  <circle class="eyes" cx="55" cy="33" r="2.4"/>
+                  <path d="M34 58 Q50 66 66 58 L68 74 Q50 82 32 74 Z" fill="#ffb703" opacity=".9"/>
+                  <path d="M26 34 L12 66 M74 34 L88 66" stroke="#4a4f9e" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="50" cy="52" r="4.5" fill="#2ee6e6"/>
+                </svg>
+              </div>
+              <div class="fighter-name" id="youName">Herói Sem Nome</div>
+              <div class="fighter-sub" id="youSub">0 armas · poder 0</div>
+              <div class="hp-bar"><div class="hp-fill" id="youHpFill"></div></div>
+              <div class="hp-text" id="youHpText">HP —</div>
+            </div>
+
+            <div class="vs-badge" aria-hidden="true">VS</div>
+
+            <div class="fighter enemy" id="fighterEnemy">
+              <div class="hero-stage" id="enemyStage" aria-hidden="true">
+                <div class="aura"></div>
+                <div class="ring r1"></div>
+                <svg class="hero-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                  <path d="M50 6 L74 30 L80 88 Q50 97 20 88 L26 30 Z" fill="#3a1440" stroke="#8a2b6e" stroke-width="2.5" stroke-linejoin="round"/>
+                  <path d="M50 12 L66 30 L50 44 L34 30 Z" fill="#20082a"/>
+                  <circle cx="50" cy="33" r="13" fill="#12041c"/>
+                  <circle class="eyes" cx="45" cy="33" r="2.4"/>
+                  <circle class="eyes" cx="55" cy="33" r="2.4"/>
+                  <path d="M34 58 Q50 66 66 58 L68 74 Q50 82 32 74 Z" fill="#ff3d8a" opacity=".9"/>
+                  <path d="M26 34 L12 66 M74 34 L88 66" stroke="#8a2b6e" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="50" cy="52" r="4.5" fill="#ff4d4d"/>
+                </svg>
+              </div>
+              <div class="fighter-name" id="enemyName">???</div>
+              <div class="fighter-sub" id="enemySub">aguardando desafiante</div>
+              <div class="hp-bar"><div class="hp-fill" id="enemyHpFill"></div></div>
+              <div class="hp-text" id="enemyHpText">HP —</div>
+              <div class="enemy-weapons" id="enemyWeapons" aria-label="Armas do oponente já reveladas"></div>
+            </div>
+          </div>
+
+          <div class="battle-controls">
+            <button class="btn-fight" id="btnFight" type="button">Lutar contra oponente do ranking</button>
+            <p class="battle-hint" id="battleHint"></p>
+          </div>
+
+          <div id="handZone" hidden>
+            <p class="hand-label" id="handLabel">Escolha sua arma para atacar</p>
+            <div class="hand" id="hand"></div>
+          </div>
+
+          <div class="verdict" id="verdict" aria-live="polite">
+            <div class="v-label" id="verdictLabel">Resultado</div>
+            <div class="v-text" id="verdictText"></div>
+            <div class="v-sub" id="verdictSub"></div>
+          </div>
+
+          <div class="battle-log" id="battleLog" aria-live="polite" hidden></div>
+        </div>
+      </section>
+
+              </section>
+
+        <section class="view" id="view-ranking" aria-label="Ranking">
+          <section class="block" id="ranking-personagens">
+            <div class="block-head">
+              <h2>Ranking <span class="accent">de personagens</span></h2>
+              <p class="hint">Os personagens do jogo, ordenados pelo poder das suas 12 armas. <strong>Você entra na lista</strong> na posição do seu poder (mais o bônus de vitórias) e sobe ou desce ao equipar armas e vencer batalhas. Toque em <strong>Desafiar</strong> para lutar contra qualquer um deles na arena.</p>
+            </div>
+            <div class="char-rank-list" id="charRankList"></div>
+          </section>
+<section class="block" id="ranking">
+        <div class="block-head">
+          <h2>Ranking <span class="accent">de cartas</span></h2>
+          <p class="hint">Escala da lista enviada: <strong>poder de 1 a 100 e nível de 1 a 10</strong>, do bairro ao multiverso. A <strong>categoria especial (Top 10)</strong> vem primeiro, separada dos tiers. Cartas apagadas ainda não estão na sua coleção.</p>
+        </div>
+        <div id="rankingZone"></div>
+      </section>
+
+              </section>
+
+<footer>
+        <div class="stars">★ ★ ★</div>
+        Nenhum multiverso foi ferido nas batalhas desta arena. Provavelmente.<br />
+        E mesmo com as 12 armas mais fortes do ranking… acho que vai ser pouco.
+      </footer>
+          </main>
+    </div>
+
+    <div class="pack-overlay" id="packOverlay" role="dialog" aria-modal="true" aria-label="Abertura de pacote" hidden>
+      <div class="pack-stage" id="packStage">
+        <div class="burst-rays" aria-hidden="true"></div>
+        <div class="pack-flash" id="packFlash" aria-hidden="true"></div>
+        <button type="button" class="pack-skip" id="packSkip">Pular animação</button>
+        <div class="reveal-banner" id="revealBanner" aria-live="polite"></div>
+        <div class="pack-arena">
+          <div class="card-glow" aria-hidden="true"></div>
+          <button type="button" class="foil-pack" id="foilPack" aria-label="Rasgar o pacote">
+            <span class="foil-strip" aria-hidden="true"></span>
+            <span class="foil-body">
+              <span class="foil-shine" aria-hidden="true"></span>
+              <span class="foil-icon" id="foilIcon" aria-hidden="true"></span>
+              <span class="foil-name" id="foilName">Pacote</span>
+              <span class="foil-sub">1 carta · grátis</span>
+            </span>
+          </button>
+          <div class="flip-wrap" id="flipWrap">
+            <div class="flip-inner">
+              <div class="face-back" aria-hidden="true">
+                <span class="back-star">★</span>
+                <span class="back-word">Arsenal impossível</span>
+              </div>
+              <div class="face-front" id="flipFront"></div>
+            </div>
+          </div>
+          <div class="particles" id="particles" aria-hidden="true"></div>
+        </div>
+        <div class="pack-info">
+          <p class="pack-hint" id="packHint">Toque no pacote para rasgar</p>
+          <div class="reveal-plate" id="revealPlate">
+            <div class="reveal-name" id="revealName"></div>
+            <div class="reveal-chips" id="revealChips"></div>
+          </div>
+          <div class="reveal-actions" id="revealActions">
+            <button type="button" class="btn-open" id="packAgain">Abrir outro pacote</button>
+            <button type="button" class="btn-ghost" id="packClose">Guardar carta</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      "use strict";
+
+      /* ================= ícones das armas (SVG desenhado à mão) ================= */
+      var ICONS = {
+        espada: '<path d="M32 3 L38 12 V36 H26 V12 Z" fill="currentColor" opacity=".92"/><path d="M16 41 H48" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M32 41 V54" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="59" r="4" fill="currentColor"/>',
+        katana: '<path d="M13 51 Q38 47 52 9 Q53 6 55 7 Q52 40 20 55 Q14 56 13 51 Z" fill="currentColor" opacity=".92"/><path d="M10 58 L19 49" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M16 44 L22 50" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+        machado: '<path d="M24 8 V58" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M24 10 Q48 6 52 24 Q48 40 24 36 Q32 23 24 10 Z" fill="currentColor" opacity=".92"/><circle cx="24" cy="60" r="3.5" fill="currentColor"/>',
+        martelo: '<rect x="12" y="8" width="40" height="19" rx="4" fill="currentColor" opacity=".92"/><path d="M32 27 V56" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M24 56 H40" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+        lanca: '<path d="M32 2 L40 20 H24 Z" fill="currentColor" opacity=".92"/><path d="M32 20 V60" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M22 30 Q32 24 42 30" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+        arco: '<path d="M44 5 Q14 32 44 59" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M44 5 V59" stroke="currentColor" stroke-width="2" opacity=".6"/><path d="M16 32 H54" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M54 32 L45 26 M54 32 L45 38" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+        foice: '<path d="M20 60 L38 22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M38 22 Q40 4 60 4 Q46 10 44 26 Q40 28 38 22 Z" fill="currentColor" opacity=".92"/>',
+        adaga: '<path d="M32 6 L37 14 V34 H27 V14 Z" fill="currentColor" opacity=".92"/><path d="M20 39 H44" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M32 39 V52" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="57" r="4" fill="currentColor"/>',
+        manopla: '<rect x="17" y="20" width="30" height="34" rx="9" fill="currentColor" opacity=".9"/><path d="M17 30 Q8 30 9 39 Q10 47 17 46" fill="currentColor" opacity=".75"/><circle cx="25" cy="30" r="3.4" fill="#ff3d8a"/><circle cx="33" cy="27" r="3.4" fill="#2ee6e6"/><circle cx="41" cy="30" r="3.4" fill="#b6f34c"/><circle cx="32" cy="42" r="4.4" fill="#ffb703"/><path d="M22 54 H42 V60 H22 Z" fill="currentColor" opacity=".7"/>',
+        cajado: '<path d="M32 24 V60" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="15" r="10" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="15" r="4.5" fill="currentColor"/><path d="M22 30 Q32 36 42 30" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+        tridente: '<path d="M32 16 V60" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M32 4 L37 16 H27 Z" fill="currentColor"/><path d="M15 8 V26 Q15 34 32 34 Q49 34 49 26 V8" stroke="currentColor" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M15 2 L19 10 H11 Z M49 2 L53 10 H45 Z" fill="currentColor"/>',
+        anel: '<circle cx="32" cy="40" r="17" fill="none" stroke="currentColor" stroke-width="6"/><path d="M32 6 L42 18 L32 27 L22 18 Z" fill="currentColor" opacity=".95"/><path d="M22 18 H42" stroke="#0b0c1e" stroke-width="2" opacity=".35"/>',
+        canhao: '<rect x="8" y="24" width="34" height="17" rx="5" fill="currentColor" opacity=".92"/><rect x="42" y="28" width="15" height="9" rx="3" fill="currentColor"/><path d="M18 41 V54 H28 V41" fill="currentColor" opacity=".8"/><circle cx="24" cy="32" r="4.5" fill="#0b0c1e" opacity=".55"/><path d="M12 18 L20 24 M24 14 L28 24" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>',
+        disco: '<circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="32" cy="32" r="6" fill="currentColor"/><path d="M32 8 V20 M32 44 V56 M8 32 H20 M44 32 H56" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+        raio: '<path d="M38 3 L14 38 H29 L24 61 L52 24 H36 Z" fill="currentColor" opacity=".95"/>',
+        escudo: '<path d="M32 4 L54 11 V30 Q54 50 32 60 Q10 50 10 30 V11 Z" fill="currentColor" opacity=".9"/><circle cx="32" cy="29" r="8" fill="#0b0c1e" opacity=".5"/><circle cx="32" cy="29" r="3.5" fill="currentColor"/>',
+        garras: '<path d="M14 56 Q12 30 24 8 Q26 32 24 54 Z M30 58 Q30 28 40 6 Q42 32 38 56 Z M45 56 Q48 32 56 14 Q56 38 52 54 Z" fill="currentColor" opacity=".92"/>',
+        chicote: '<path d="M12 58 Q40 52 34 36 Q29 22 46 18 Q60 15 56 5" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 52 L16 62" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="56" cy="5" r="4" fill="currentColor"/>',
+        orbe: '<circle cx="32" cy="32" r="21" fill="currentColor" opacity=".9"/><circle cx="24" cy="23" r="6" fill="#fff" opacity=".75"/><path d="M14 52 Q32 60 50 52" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>',
+        broca: '<path d="M32 3 L46 26 L38 26 L50 44 L40 44 L32 61 L24 44 L14 44 L26 26 L18 26 Z" fill="currentColor" opacity=".94"/>',
+        olho: '<path d="M4 32 Q32 8 60 32 Q32 56 4 32 Z" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="11" fill="currentColor"/><circle cx="32" cy="32" r="4.5" fill="#0b0c1e"/>',
+        portal: '<ellipse cx="32" cy="32" rx="17" ry="27" fill="none" stroke="currentColor" stroke-width="6"/><ellipse cx="32" cy="32" rx="7" ry="16" fill="currentColor" opacity=".65"/>',
+        cubo: '<path d="M32 5 L55 18 V44 L32 58 L9 44 V18 Z" fill="currentColor" opacity=".88"/><path d="M9 18 L32 31 L55 18 M32 31 V58" stroke="#0b0c1e" stroke-width="3" fill="none" opacity=".4"/>',
+        bomba: '<circle cx="30" cy="40" r="19" fill="currentColor" opacity=".92"/><path d="M40 24 Q46 12 56 13" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M56 5 V12 M50 8 L55 13 M62 8 L57 13" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="23" cy="33" r="5" fill="#fff" opacity=".7"/>',
+        corrente: '<circle cx="20" cy="20" r="10" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="36" cy="36" r="10" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="8" fill="none" stroke="currentColor" stroke-width="5"/>',
+        armadura: '<path d="M22 8 H42 L52 20 L46 30 V56 H18 V30 L12 20 Z" fill="currentColor" opacity=".9"/><path d="M32 16 V50 M22 30 H42" stroke="#0b0c1e" stroke-width="3" opacity=".4"/>',
+        pistola: '<path d="M8 18 H48 L54 26 H34 L30 52 H16 L20 30 H8 Z" fill="currentColor" opacity=".92"/><circle cx="44" cy="22" r="3" fill="#0b0c1e" opacity=".5"/>',
+        livro: '<path d="M16 8 H48 V56 H16 Z" fill="currentColor" opacity=".9"/><path d="M16 8 Q24 14 16 20 M24 22 H41 M24 32 H41 M24 42 H36" stroke="#0b0c1e" stroke-width="3" fill="none" opacity=".45"/>',
+        caderno: '<rect x="15" y="5" width="35" height="54" rx="3" fill="currentColor" opacity=".92"/><path d="M21 5 V59" stroke="#0b0c1e" stroke-width="3" opacity=".45"/><circle cx="36" cy="24" r="8.5" fill="#0b0c1e" opacity=".55"/><circle cx="33" cy="23" r="2.1" fill="currentColor"/><circle cx="39" cy="23" r="2.1" fill="currentColor"/><path d="M32 31 L36 27 L40 31" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M28 44 H44 M28 51 H39" stroke="#0b0c1e" stroke-width="3" stroke-linecap="round" opacity=".5"/>',
+        chave: '<path d="M20 52 L46 12" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M46 12 L56 8 M50 20 L59 17" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="16" cy="56" r="7" fill="none" stroke="currentColor" stroke-width="4.5"/>',
+        marca: '<circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="7 6" stroke-linecap="round"/><path d="M32 15 L45 32 L32 49 L19 32 Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/><path d="M32 23 V41" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="3.6" fill="currentColor"/>',
+        trombeta: '<path d="M8 28 H34 L52 14 V50 L34 36 H8 Z" fill="currentColor" opacity=".92"/><path d="M52 14 Q58 32 52 50" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M14 36 V48 M24 36 V44" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>',
+        carruagem: '<path d="M32 4 Q42 14 36 24 Q46 20 44 32 Q42 42 32 42 Q22 42 20 32 Q18 20 28 24 Q22 14 32 4 Z" fill="currentColor" opacity=".92"/><circle cx="32" cy="50" r="9" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M32 41 V59 M23 50 H41 M26 44 L38 56 M38 44 L26 56" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+        manto: '<path d="M24 8 Q32 14 40 8 L50 18 L44 56 Q32 62 20 56 L14 18 Z" fill="currentColor" opacity=".9"/><path d="M32 16 V54 M22 22 L26 52 M42 22 L38 52" stroke="#0b0c1e" stroke-width="3" fill="none" opacity=".4"/>',
+        queixada: '<path d="M10 16 Q14 44 38 52 Q54 56 56 44 L44 38 Q28 36 22 14 Z" fill="currentColor" opacity=".92"/><path d="M24 22 L28 32 M33 28 L36 38 M43 33 L44 42" stroke="#0b0c1e" stroke-width="3.5" stroke-linecap="round" opacity=".5"/>',
+        funda: '<path d="M14 6 Q24 30 32 38 Q40 30 50 6" stroke="currentColor" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="43" rx="11" ry="7" fill="currentColor" opacity=".92"/><circle cx="32" cy="43" r="4" fill="#0b0c1e" opacity=".45"/><path d="M20 56 Q32 50 44 56" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/>'
+      };
+      function iconSvg(type) {
+        return '<svg viewBox="0 0 64 64" aria-hidden="true">' + (ICONS[type] || ICONS.espada) + "</svg>";
+      }
+
+      /* ================= metadados ================= */
+      var ORIGINS = { anime: "Anime", mito: "Mitologia", pop: "Filmes & Animação" };
+      var RARITIES = {
+        comum:    { label: "Comum",    color: "#8b93b8", rank: 1 },
+        rara:     { label: "Rara",     color: "#2ee6e6", rank: 2 },
+        epica:    { label: "Épica",    color: "#9b7bff", rank: 3 },
+        lendaria: { label: "Lendária", color: "#ffb703", rank: 4 },
+        mitica:   { label: "Mítica",   color: "#ff3d8a", rank: 5 },
+        especial: { label: "★ Especial", color: "#ffe45e", rank: 6 }
+      };
+      var EFFECTS = {
+        critico:  { label: "Crítico+",  desc: "chance alta de dano crítico" },
+        vampiro:  { label: "Vampiro",   desc: "cura parte do dano causado" },
+        duplo:    { label: "Golpe duplo", desc: "pode bater duas vezes" },
+        atordoa:  { label: "Atordoa",   desc: "pode fazer o rival perder o turno" },
+        escudo:   { label: "Escudo",    desc: "reduz o próximo dano recebido" },
+        vinganca: { label: "Vingança ×7", desc: "proteção forte: dano direto baixo, absorve 70% do próximo golpe e devolve sete retaliações ao atacante" },
+        furia:    { label: "Fúria",     desc: "fica mais forte a cada uso" },
+        queima:   { label: "Queimadura", desc: "deixa o rival queimando" }
+      };
+      /* Tiers pelo poder 1-100 da lista (a categoria especial fica acima de todos) */
+      var TIERS = [
+        { tier: "SS", min: 81, color: "#ffb703", desc: "<b>Níveis 8–9</b> — poder divino menor, realidade distorcida, matança de deuses" },
+        { tier: "S",  min: 71, color: "#9b7bff", desc: "<b>Nível 7</b> — escala continental, controle de clima e mar" },
+        { tier: "A",  min: 61, color: "#2ee6e6", desc: "<b>Nível 6</b> — escala de exército e região, entidades elementais" },
+        { tier: "B",  min: 51, color: "#b6f34c", desc: "<b>Nível 5</b> — armas lendárias que quebram construções e barreiras" },
+        { tier: "C",  min: 36, color: "#a7a9c9", desc: "<b>Nível 4</b> — poder sobre-humano, projéteis de energia" },
+        { tier: "D",  min: 0,  color: "#8b93b8", desc: "<b>Níveis 1–3</b> — do armamento comum ao herói treinado" }
+      ];
+      function tierOf(score) {
+        for (var i = 0; i < TIERS.length; i++) if (score >= TIERS[i].min) return TIERS[i];
+        return TIERS[TIERS.length - 1];
+      }
+      /* Nível 1-10 pelas faixas da lista */
+      function levelOf(score) {
+        if (score >= 96) return 10;
+        if (score >= 89) return 9;
+        if (score >= 81) return 8;
+        if (score >= 71) return 7;
+        if (score >= 61) return 6;
+        if (score >= 51) return 5;
+        if (score >= 36) return 4;
+        if (score >= 26) return 3;
+        if (score >= 16) return 2;
+        return 1;
+      }
+      function rarityOf(score, special) {
+        if (special) return "especial";
+        if (score >= 80) return "mitica";
+        if (score >= 65) return "lendaria";
+        if (score >= 50) return "epica";
+        if (score >= 35) return "rara";
+        return "comum";
+      }
+      /* Força de combate derivada do poder 1-100 (escala exponencial das teorias) */
+      function combatPower(score) { return Math.round(455 * Math.pow(1.08, score)); }
+
+      /* ================= cartas: armas, artefatos e poderes-arma =================
+         [nome, origem, poder 1-100 da lista, tipo, efeito, fonte, teoria/flavor, posição no Top 10 especial]
+         A força de combate, o nível (1-10) e a raridade são derivados do poder 1-100. */
+      var RAW = [
+        /* ---- ★ CATEGORIA ESPECIAL: Top 10 absoluto da lista ---- */
+        ["Manopla do Infinito", "pop", 100, "manopla", "atordoa", "Marvel", "Com as 6 Joias, dobra todo o universo com um estalo. Seis Joias, um dedo, metade de tudo.", 1],
+        ["Arceus, a entidade criadora", "anime", 99, "orbe", "escudo", "Pokémon", "A divindade que moldou o mundo e os outros Pokémon lendários. Não é uma arma: é o começo de tudo.", 2],
+        ["Hakai, a Destruição", "anime", 98, "orbe", "furia", "Dragon Ball Super", "O poder dos Deuses da Destruição: apaga o alvo da existência, inclusive outros deuses.", 3],
+        ["Super Shenlong / Esferas Super", "anime", 97, "orbe", "atordoa", "Dragon Ball Super", "Concede qualquer desejo — até recriar universos inteiros que foram destruídos.", 4],
+        ["Equação Anti-Vida", "pop", 96, "livro", "atordoa", "DC", "Controla a mente de toda a vida senciente do universo. Liberdade? Nunca ouviu falar.", 5],
+        ["Broca da Super-Galáxia (Giga Drill)", "anime", 95, "broca", "furia", "Gurren Lagann", "A broca que fura galáxias e dimensões inteiras na base da força de vontade.", 6],
+        ["Cristal Prateado", "anime", 93, "orbe", "escudo", "Sailor Moon", "Reseta o futuro, cura galáxias e alimenta o reino lunar inteiro.", 7],
+        ["Brahmashirsha Astra", "mito", 92, "raio", "furia", "Mitologia hindu (védica)", "A mais alta arma astral: não pode ser bloqueada e devasta mesmo os deuses.", 8],
+        ["Pasupatastra", "mito", 90, "raio", "duplo", "Mitologia hindu (Shiva)", "Invoca exércitos divinos e destrói exércitos, reinos e mundos inteiros.", 9],
+        ["Tusk Act 4", "anime", 90, "disco", "critico", "JoJo Part 7", "Rotação infinita que vence a gravidade e desfaz o corpo do alvo sem parar.", 10],
+
+        /* ---- Filmes, Games & Animação ocidental ---- */
+        ["Nulificador Supremo", "pop", 89, "canhao", "furia", "Marvel", "A única arma que o próprio Galactus teme. Dizem que pode apagar linhas do tempo inteiras."],
+        ["Anel de Lanterna Branco", "pop", 87, "anel", "escudo", "DC", "O poder da vida em forma de anel: reescreve a realidade na base da força de vontade."],
+        ["Anel do Lanterna Verde", "pop", 83, "anel", "escudo", "DC", "Constrói qualquer coisa com luz, voa e traduz línguas — tudo movido a força de vontade."],
+        ["Cubo Cósmico / Tesseract", "pop", 81, "cubo", "atordoa", "Marvel", "Altera a realidade local conforme o desejo de quem o segura."],
+        ["Raios Ômega de Darkseid", "pop", 80, "raio", "critico", "DC", "Feixes que rastreiam o alvo e desintegram em qualquer dimensão. Não adianta correr."],
+        ["Lâminas do Caos", "pop", 76, "garras", "vampiro", "God of War", "Presas a correntes, mataram deuses do Olimpo e sempre voltam pra mão do dono."],
+        ["Frostmourne", "pop", 75, "espada", "vampiro", "Warcraft", "A lâmina que rouba almas e transformou um príncipe no Rei Lich."],
+        ["Stormbreaker", "pop", 74, "machado", "atordoa", "Marvel", "O machado que invoca o Bifröst e tempestades estelares. Mira na cabeça, Thor."],
+        ["Master Sword", "pop", 74, "espada", "critico", "The Legend of Zelda", "A espada que sela o mal. Teorias dizem que ela corta até o próprio tempo."],
+        ["Varinha das Varinhas", "pop", 73, "cajado", "atordoa", "Harry Potter", "A varinha mais poderosa já feita — e a mais cobiçada. Duelo nenhum é justo com ela."],
+        ["Olho de Agamotto", "pop", 73, "olho", "atordoa", "Marvel (Doutor Estranho)", "Manipula o tempo, revela magia e guarda a Joia do Tempo. Barganha inclusa."],
+        ["Arma-Portal (Portal Gun)", "pop", 72, "portal", "duplo", "Rick and Morty", "Abre passagem para qualquer universo e dimensão paralela. Cuidado com o seu eu da outra dimensão."],
+        ["Machado Leviatã", "pop", 68, "machado", "escudo", "God of War", "Congela o que toca e volta voando pra mão, estilo bumerangue de gelo."],
+        ["BFG-9000", "pop", 65, "canhao", "duplo", "Doom", "A arma do Doom: um disparo, uma sala inteira resolvida. Legenda livre."],
+        ["Cajado de Gandalf", "pop", 64, "cajado", "escudo", "O Senhor dos Anéis", "“Você não passará!” — e o Balrog descobriu que era verdade."],
+        ["Keyblade", "pop", 63, "chave", "critico", "Kingdom Hearts", "Chave e espada ao mesmo tempo: abre qualquer fechadura, inclusive corações."],
+        ["Tridente de Aquaman", "pop", 62, "tridente", "atordoa", "DC", "Controla os mares, monstros aquáticos e ondas destrutivas."],
+        ["Canhão Cósmico do Way Big", "pop", 61, "canhao", "furia", "Ben 10", "Raio de energia estelar que destrói naves gigantes."],
+        ["Caixa-Mãe (Mother Box)", "pop", 60, "cubo", "escudo", "DC", "Teleporte, cura, conserta máquinas e sensores divinos numa caixinha só."],
+        ["Laço da Verdade", "pop", 60, "chicote", "atordoa", "DC (Mulher-Maravilha)", "Quem é amarrado não consegue mentir — nem fugir."],
+        ["Sabre de luz duplo", "pop", 58, "espada", "critico", "Star Wars", "Lâmina de plasma dos dois lados. Corta praticamente qualquer material conhecido."],
+        ["Espada Divina de Jack", "pop", 58, "katana", "critico", "Samurai Jack", "Forjada pelos deuses: fere Aku e purifica o mal."],
+        ["Espada do Poder", "pop", 56, "espada", "furia", "He-Man (MOTU)", "Transforma o príncipe em He-Man e concede força sobre-humana. Pelos poderes de Grayskull!"],
+        ["Espada da Omni", "pop", 55, "espada", "critico", "ThunderCats", "Amplia a força, detecta ameaças e revela os Presságios além do alcance da visão."],
+        ["Garras de adamantium", "pop", 52, "garras", "vampiro", "Marvel (Wolverine)", "Metal indestrutível fundido no esqueleto. O corte é o de menos: o dono se regenera."],
+        ["Chapéu e Cajado de Presto", "pop", 52, "cajado", "duplo", "Caverna do Dragão", "Magia de desejo imprevisível, sempre grandiosa — nem sempre útil."],
+        ["Espada de energia", "pop", 51, "espada", "critico", "Halo", "Lâmina de plasma dos Elites: um golpe bem dado encerra a conversa."],
+        ["Espada de Rose Quartz", "pop", 45, "espada", "escudo", "Steven Universe", "Dissolve Gemas sem destruí-las de vez. Misericórdia em forma de lâmina."],
+        ["Canhão de Fusão de Megatron", "pop", 44, "canhao", "furia", "Transformers", "Rajadas de plasma pesado capazes de destruir construções."],
+        ["Machado Energon de Optimus Prime", "pop", 43, "machado", "critico", "Transformers", "Lâmina de energia que corta outros Transformers."],
+        ["Espada de Sangue Demoníaco", "pop", 42, "espada", "vampiro", "Hora de Aventura", "Forjada em sangue demoníaco, corta até sombras."],
+        ["Escudo do Capitão América", "pop", 40, "escudo", "escudo", "Marvel", "Ricocheteia, bloqueia balas e até golpes divinos nos desenhos."],
+        ["Mochila de prótons", "pop", 48, "canhao", "atordoa", "Os Caça-Fantasmas", "Prende fantasmas no feixe. Só não cruze os feixes. Sério."],
+        ["Canhão Sônico do Ciborgue", "pop", 34, "canhao", "atordoa", "Teen Titans", "Disparo de som que derruba prédios. BOOYAH!"],
+        ["Espada da Grama", "pop", 32, "espada", "duplo", "Hora de Aventura", "Membros de grama que se esticam e agarram o que estiver perto."],
+        ["Espada de Meteoro de Sokka", "pop", 30, "espada", "critico", "Avatar", "Lâmina forjada de ferro de meteoro, afiada o bastante pra cortar metal."],
+        ["Arco Mágico de Hank", "pop", 28, "arco", "critico", "Caverna do Dragão", "Flechas de energia que acertam goblins, monstros e o que mais aparecer."],
+        ["Manto da Invisibilidade de Sheila", "pop", 22, "escudo", "escudo", "Caverna do Dragão", "Deixa a portadora invisível. Sumir também é uma arma."],
+        ["Armamentos das Tartarugas Ninja", "pop", 20, "katana", "duplo", "TMNT", "Espada, sai, bo e nunchaku: combate corpo a corpo urbano com pizza no final."],
+        ["Bastão de Robin", "pop", 18, "cajado", "duplo", "Teen Titans", "Gadancho, acrobacia e golpes de contusão. Simples e eficiente."],
+        ["Rifles e dinamites de desenho", "pop", 8, "canhao", "duplo", "Looney Tunes", "Violência de piada: todo mundo volta ileso no quadro seguinte."],
+
+        /* ---- Anime ---- */
+        ["Ea, Espada da Ruptura", "anime", 88, "espada", "furia", "Fate", "Arma anti-mundo de Fate: rasga a realidade e mostra o “nada” de antes da criação."],
+        ["Zangetsu (Bankai verdadeira)", "anime", 86, "katana", "critico", "Bleach", "Nas teorias, o poder que até Yhwach temeu a ponto de quebrar a lâmina antes da luta."],
+        ["Ryūjin Jakka", "anime", 86, "katana", "queima", "Bleach (Yamamoto)", "Chamas de 15 milhões de graus na Bankai — temperatura da superfície do Sol."],
+        ["Deuses Egípcios (Slifer, Obelisco, Rá)", "anime", 89, "orbe", "furia", "Yu-Gi-Oh!", "Gigantes elementais com fogo, trovões e poder de campo. Duelo nenhum fica normal com eles."],
+        ["Espada de Totsuka + Espelho de Yata", "anime", 88, "espada", "escudo", "Naruto (Susanoo de Itachi)", "Espada seladora que não erra mais espelho que reflete qualquer ataque."],
+        ["Exódia, o Proibido", "anime", 87, "orbe", "atordoa", "Yu-Gi-Oh!", "Vitória automática quando as cinco partes se reúnem. Ninguém escapa."],
+        ["Fairy Law", "anime", 85, "orbe", "furia", "Fairy Tail", "Magia que fere apenas os inimigos do usuário, em escala nacional."],
+        ["Death Note (Caderno da Morte)", "anime", 85, "caderno", "critico", "Death Note", "Escreva o nome de quem você conhece o rosto: em 40 segundos, o coração para. Sem lâmina, sem tiro — só tinta e uma sentença."],
+        ["Rhitta, o machado do Sol", "anime", 84, "machado", "queima", "Nanatsu no Taizai (Escanor)", "O machado divino de Escanor guarda o poder do Sol e derrete o campo de batalha."],
+        ["Selo da Morte (Shinigami)", "anime", 83, "foice", "vampiro", "Naruto", "Selamento eterno no estômago da Morte: tira almas, custe o que custar."],
+        ["Espada Garuru + Canhão de Omnimon", "anime", 82, "canhao", "critico", "Digimon", "Cavaleiro Real que destrói ameaças apocalípticas da Rede."],
+        ["Behelit, o Óvulo do Rei Conquistador", "anime", 81, "orbe", "atordoa", "Berserk", "Abre o portal para o plano do Caos e invoca a Mão de Deus. Preço: alto demais."],
+        ["Excalibur (Fate)", "anime", 80, "espada", "critico", "Fate", "A espada da promessa da vitória: um feixe de luz que vaporiza fortalezas."],
+        ["Bomba da Rosa Negra", "anime", 80, "bomba", "queima", "Hunter x Hunter", "Arma química que destrói uma metrópole e envenena o solo por gerações."],
+        ["Lança de Longinus (Evangelion)", "anime", 79, "lanca", "critico", "Evangelion", "A lança que perfura Lilith e Adam e executa o Projeto Instrumental."],
+        ["Kyōka Suigetsu", "anime", 78, "katana", "atordoa", "Bleach (Aizen)", "Hipnose completa: quem vê a liberação enxerga o que Aizen quiser. Pra sempre."],
+        ["Seta Requiem", "anime", 78, "adaga", "furia", "JoJo", "Evolui um Stand a um nível que ignora as regras da física."],
+        ["Pedra Filosofal", "anime", 76, "orbe", "vampiro", "Fullmetal Alchemist", "Viola a troca equivalente, transmutando matéria e almas."],
+        ["Glaive do Silêncio", "anime", 75, "foice", "critico", "Sailor Moon (Saturno)", "A lâmina capaz de causar o colapso de civilizações inteiras."],
+        ["Lâmina de Yoriichi", "anime", 74, "katana", "queima", "Demon Slayer", "A única espada que machuca Muzan de forma mortal."],
+        ["Nozarashi", "anime", 73, "machado", "furia", "Bleach (Kenpachi)", "A Zanpakutō de Kenpachi cortou um meteoro gigante no meio. Com um golpe."],
+        ["Yoru, a lâmina negra", "anime", 72, "espada", "critico", "One Piece (Mihawk)", "A maior espada negra do mundo: lâminas de ar que cortam navios ao meio."],
+        ["Armadura Berserker", "anime", 72, "armadura", "furia", "Berserk (Guts)", "Remove todos os limites do corpo: força extrema, com consumo lento do dono."],
+        ["Lostvayne", "anime", 72, "adaga", "duplo", "Nanatsu no Taizai", "O tesouro sagrado de Meliodas cria clones físicos que lutam junto."],
+        ["Kanabo de Kaidō", "anime", 71, "martelo", "atordoa", "One Piece", "Taco de guerra que gera terremotos e derruba montanhas."],
+        ["Bakusaiga", "anime", 70, "espada", "queima", "Inuyasha (Sesshōmaru)", "Espada que dissipa miasma e desfaz demônios em pedaços."],
+        ["Angel Arm", "anime", 70, "canhao", "furia", "Trigun (Vash)", "Canhão interno que nivela uma região inteira. Vash prefere não usar."],
+        ["Gáe Bolg", "anime", 69, "lanca", "critico", "Fate", "Inverte causa e efeito: o coração já foi perfurado antes do golpe acontecer."],
+        ["Dragon Slayer", "anime", 67, "espada", "furia", "Berserk", "Grande demais, pesada demais, bruta demais pra ser chamada de espada. Mata dragões."],
+        ["Chain Jail de Kurapika", "anime", 66, "corrente", "atordoa", "Hunter x Hunter", "Correntes que anulam Nen e prendem membros da Trupe Fantasma."],
+        ["Seta das Flechas (Stand Arrow)", "anime", 65, "adaga", "duplo", "JoJo", "Desperta o poder Stand em humanos atingidos — se eles sobreviverem."],
+        ["Tessaiga", "anime", 64, "espada", "duplo", "Inuyasha", "Forjada da presa de um daiyoukai: um golpe, cem demônios no chão."],
+        ["Murakumogiri", "anime", 63, "lanca", "furia", "One Piece (Barba Branca)", "Naginata que acompanha terremotos capazes de dividir o mar."],
+        ["Katana das Trevas de Yami", "anime", 63, "katana", "critico", "Black Clover", "Espada de trevas que corta magia e corpo ao mesmo tempo."],
+        ["Enma", "anime", 62, "katana", "furia", "One Piece (Zoro)", "Drena o Haki do dono sem pedir licença — e já deixou cicatriz num Imperador."],
+        ["Hyōrinmaru", "anime", 62, "katana", "atordoa", "Bleach (Tōshirō)", "Espada de gelo que forma dragões e tempestades glaciais."],
+        ["Senbonzakura", "anime", 61, "katana", "duplo", "Bleach (Byakuya)", "Milhares de pétalas-lâmina que cortam de todas as direções."],
+        ["Espada Z", "anime", 61, "espada", "furia", "Dragon Ball Z", "Espada lendária do mundo dos Kaioshins; peso absurdo, lenda maior ainda."],
+        ["Chastiefol", "anime", 60, "lanca", "escudo", "Nanatsu no Taizai (King)", "Lança de fada com oito formas de combate: escudo, almofada, enxame de lâminas…"],
+        ["Incursio", "anime", 59, "armadura", "escudo", "Akame ga Kill!", "Armadura vinda de um dragão que evolui conforme o perigo."],
+        ["Lâmina Nichirin carmesim", "anime", 57, "katana", "queima", "Demon Slayer", "Forjada com minério banhado de sol; avermelhada, queima até demônio superior."],
+        ["Murasame", "anime", 56, "katana", "queima", "Akame ga Kill! (Akame)", "Um corte, uma morte: o veneno amaldiçoado age em segundos, sem antídoto."],
+        ["Samehada", "anime", 55, "espada", "vampiro", "Naruto (Kisame)", "A espada viva que devora chakra e escolhe o próprio dono."],
+        ["Tenseiga", "anime", 54, "espada", "escudo", "Inuyasha (Sesshōmaru)", "A espada da cura: revive almas e não fere os vivos."],
+        ["Gideon", "anime", 53, "martelo", "atordoa", "Nanatsu no Taizai (Diane)", "O martelo de guerra de Diane faz a terra tremer — literalmente, com geocinese."],
+        ["Mago Negro", "anime", 52, "cajado", "furia", "Yu-Gi-Oh!", "Monstro de magia negra com feitiços de ataque pesados."],
+        ["Digivice", "anime", 50, "cubo", "duplo", "Digimon", "Permite evolução, parceria digital e detecção de ameaças."],
+        ["Kubikiribōchō", "anime", 50, "espada", "vampiro", "Naruto", "A espada do carrasco se regenera bebendo o ferro do sangue das vítimas."],
+        ["Kunai do Deus Voador do Trovão", "anime", 49, "adaga", "duplo", "Naruto (Minato)", "Marcada com o selo de Minato: onde ela cai, o Relâmpago Amarelo aparece."],
+        ["Revólver de Vash", "anime", 47, "pistola", "critico", "Trigun", "Seis tiros de alta pressão — e um deles libera o Angel Arm."],
+        ["Chidori / Raikiri", "anime", 46, "raio", "critico", "Naruto", "Perfuração elétrica concentrada que arranca árvores e corpos."],
+        ["Rasengan", "anime", 45, "orbe", "furia", "Naruto", "Esfera de rotação de chakra que destrói tudo no impacto."],
+        ["Kusanagi de Orochimaru", "anime", 44, "katana", "queima", "Naruto", "Espada flexível de lâmina rápida e envenenada, oculta na boca."],
+        ["Sandai Kitetsu", "anime", 43, "katana", "critico", "One Piece (Zoro)", "Espada amaldiçoada de corte afiado e lâmina curva."],
+        ["Clima-Tact", "anime", 41, "cajado", "atordoa", "One Piece (Nami)", "Cajado que cria relâmpagos, nuvens e frio controlado."],
+        ["Sakabato", "anime", 36, "katana", "escudo", "Samurai X (Kenshin)", "Espada de lâmina reversa, feita para não matar."],
+        ["Wado Ichimonji", "anime", 35, "katana", "critico", "One Piece (Zoro)", "Uma das 21 grandes lâminas, herdada de Kuina. Nunca perdeu o fio."],
+        ["Arma-Giratória de Kite", "anime", 33, "pistola", "duplo", "Hunter x Hunter", "Rifle e machado que mudam de forma a cada roleta. Sorte no giro."],
+        ["Espada Gigante das Claymores", "anime", 32, "espada", "furia", "Claymore", "Lâmina usada pelas guerreiras semi-Yoma contra os monstros."],
+        ["Cajado de Megumin", "anime", 31, "cajado", "furia", "KonoSuba", "Canaliza a Explosão que destrói castelos — uma vez por dia, depois desmaia."],
+        ["Lâminas do Equipamento ODM", "anime", 22, "garras", "duplo", "Ataque dos Titãs", "Espadas ultraafiadas para cortar a nuca dos Titãs em pleno voo."],
+        ["Facas de Yor", "anime", 20, "adaga", "critico", "Spy x Family", "Lanças e facas de precisão de assassina profissional."],
+        ["Pokébola comum", "anime", 18, "orbe", "atordoa", "Pokémon", "Captura Pokémon enfraquecidos. Poder ofensivo: zero. Utilidade: infinita."],
+        ["Estilingue de Usopp", "anime", 16, "arco", "duplo", "One Piece", "Projéteis, fumaça e fogos de apoio de longo alcance."],
+        ["Arco de pedra e lanças de osso", "anime", 8, "arco", "critico", "Dr. Stone", "Armamento primitivo reconstruído da Idade da Pedra, na base da ciência."],
+        ["Shuriken Fūma", "anime", 24, "disco", "duplo", "Naruto", "Shuriken gigante de quatro lâminas. Simples, honesta, corta bem."],
+
+        /* ---- Mitologia ---- */
+        ["Espada de Dois Gumes do Apocalipse", "mito", 89, "espada", "critico", "Mitologia bíblica (Apocalipse 1:16)", "A espada afiada de dois gumes que sai da boca do Cristo glorificado e julga as nações."],
+        ["Arca da Aliança", "mito", 88, "cubo", "escudo", "Mitologia bíblica (Êxodo 25)", "A presença de Deus entre os querubins: derruba muralhas e fulmina quem a toca indevidamente."],
+        ["Sete Trombetas do Apocalipse", "mito", 87, "trombeta", "queima", "Mitologia bíblica (Apocalipse 8)", "Sete anjos, sete toques: cada trombeta traz um juízo sobre a terra, o mar e o céu."],
+        ["Brahmastra", "mito", 86, "raio", "queima", "Mitologia hindu (Brahma)", "Arma sagrada que incendeia vastas regiões e sufoca a vida ao redor."],
+        ["Espada de Miguel Arcanjo", "mito", 86, "espada", "furia", "Mitologia bíblica (Apocalipse 12)", "A espada do comandante dos exércitos celestiais, erguida contra o dragão e seus anjos."],
+        ["Marca de Caim", "mito", 84, "marca", "vinganca", "Mitologia bíblica (Gênesis 4:15)", "Sinal de proteção posto em Caim: quem o matar sofrerá vingança sete vezes. A marca não fere por si — quem ataca o marcado é que paga."],
+        ["Sudarshana Chakra", "mito", 84, "disco", "critico", "Mitologia hindu (Vishnu)", "O disco de fogo que nunca erra, perfura reis e criaturas divinas e volta sozinho."],
+        ["Cajado de Moisés", "mito", 82, "cajado", "atordoa", "Mitologia bíblica (Êxodo 14)", "Estendido sobre as águas, abre o Mar Vermelho; erguido contra o Egito, traz as pragas."],
+        ["Laevateinn", "mito", 82, "espada", "queima", "Mitologia nórdica (Surtr)", "A espada de fogo que queima o mundo no Ragnarök."],
+        ["Foice de Cronos", "mito", 81, "foice", "critico", "Mitologia grega", "A foice de adamante que castrou Urano, o próprio céu. Corta até o tempo."],
+        ["Espada Flamejante do Éden", "mito", 80, "espada", "queima", "Gênesis", "Guarda a entrada do Paraíso e afasta qualquer ser expulso de lá."],
+        ["Carruagem de Fogo de Elias", "mito", 78, "carruagem", "queima", "Mitologia bíblica (2 Reis 2:11)", "Carruagem e cavalos de fogo descem em redemoinho, separam os profetas e arrebatam Elias ao céu."],
+        ["Raio de Zeus (Keraunos)", "mito", 78, "raio", "atordoa", "Mitologia grega", "A arma forjada pelos Ciclopes que derrubou os Titãs e mantém o Olimpo em ordem."],
+        ["Pinaka, arco de Shiva", "mito", 77, "arco", "furia", "Mitologia hindu", "O arco celestial de Shiva, capaz de destruir cidades fortificadas com uma flecha."],
+        ["Trishula de Shiva", "mito", 76, "tridente", "furia", "Mitologia hindu", "Três pontas, três forças: criação, preservação e destruição do universo."],
+        ["Mjölnir", "mito", 75, "martelo", "atordoa", "Mitologia nórdica (Thor)", "Invoca tempestades, volta à mão e só é erguido por quem é digno."],
+        ["Trombetas de Jericó", "mito", 74, "trombeta", "atordoa", "Mitologia bíblica (Josué 6)", "Sete sacerdotes, sete trombetas e um grande grito: as muralhas de Jericó caem por terra."],
+        ["Vajra de Indra", "mito", 74, "raio", "atordoa", "Mitologia hindu (Indra)", "Raio e diamante na mesma arma: indestrutível e fulminante."],
+        ["Ruyi Jingu Bang", "mito", 73, "cajado", "furia", "Mitologia chinesa (Sun Wukong)", "O bastão que cresce e encolhe e derruba generais do Céu."],
+        ["Manto de Elias", "mito", 68, "manto", "escudo", "Mitologia bíblica (2 Reis 2)", "O manto do profeta, dobrado e batido nas águas, divide o rio Jordão ao meio."],
+        ["Tridente de Poseidon", "mito", 68, "tridente", "atordoa", "Mitologia grega", "Controla mares, terremotos e monstros marinhos com um golpe no chão."],
+        ["Excalibur (lenda arturiana)", "mito", 67, "espada", "vampiro", "Lenda arturiana", "A espada sagrada da realeza — e a bainha dela impedia o dono de sangrar."],
+        ["Kusanagi-no-Tsurugi", "mito", 66, "katana", "duplo", "Xintoísmo japonês", "Um dos três tesouros imperiais do Japão, retirada da cobra de oito caudas."],
+        ["Vara de Arão", "mito", 66, "cajado", "vampiro", "Mitologia bíblica (Números 17)", "Lançada diante de Faraó, vira serpente e devora as outras; depois floresce como sinal de autoridade."],
+        ["Vijaya, arco de Arjuna", "mito", 66, "arco", "duplo", "Mitologia hindu", "O arco invencível do Mahabharata, presente dos deuses ao maior arqueiro."],
+        ["Gungnir, lança de Odin", "mito", 65, "lanca", "critico", "Mitologia nórdica (Odin)", "Forjada por anões e abençoada com runas: Gungnir nunca erra o alvo."],
+        ["Durandal", "mito", 65, "espada", "escudo", "Lenda de Rolando", "A espada indestrutível de Rolando, com relíquias sagradas no cabo."],
+        ["Claidheamh Solais", "mito", 64, "espada", "critico", "Mitologia irlandesa", "A Espada da Luz: brilho ofuscante que ninguém resiste."],
+        ["Arco de Hou Yi", "mito", 63, "arco", "critico", "Mitologia chinesa", "O arco que derrubou nove dos dez sóis do céu."],
+        ["Lança Sagrada de Longinus", "mito", 62, "lanca", "critico", "Relíquia cristã", "A lança que perfurou o Cristo crucificado; concede vitória e selos de destino."],
+        ["Arco de Apolo", "mito", 61, "arco", "queima", "Mitologia grega", "Flechas solares do deus da luz — também traziam pragas a quem ele apontasse."],
+        ["Égide de Atena", "mito", 60, "escudo", "atordoa", "Mitologia grega", "Escudo com a cabeça da Medusa: quem olha, petrifica. Defesa que ataca."],
+        ["Espada de Gideão", "mito", 58, "espada", "duplo", "Mitologia bíblica (Juízes 7)", "“A espada do Senhor e de Gideão”: trezentos homens, trombetas e cântaros contra os midianitas."],
+        ["Gram, a espada de Sigurd", "mito", 56, "espada", "critico", "Mitologia nórdica", "A lâmina que matou o dragão Fafnir e partiu uma bigorna ao meio."],
+        ["Queixada de Sansão", "mito", 55, "queixada", "furia", "Mitologia bíblica (Juízes 15)", "Uma queixada de jumento, achada no chão: com ela, Sansão derrubou mil filisteus."],
+        ["Tyrfing, a espada maldita", "mito", 54, "espada", "vampiro", "Mitologia nórdica", "Nunca erra, nunca enferruja — mas exige uma vida toda vez que sai da bainha."],
+        ["Lança de Aquiles", "mito", 53, "lanca", "critico", "Mitologia grega", "Feita do freixo do monte Pélion; só Aquiles tinha força pra empunhá-la."],
+        ["Funda de Davi", "mito", 52, "funda", "critico", "Mitologia bíblica (1 Samuel 17)", "Cinco pedras lisas do ribeiro e uma funda: a primeira pedra derrubou o gigante Golias."],
+        ["Fragarach, a Retaliadora", "mito", 48, "espada", "critico", "Mitologia irlandesa", "Nunca falha, atravessa qualquer armadura e força a verdade ao golpear."],
+        ["Arco de Ulisses", "mito", 47, "arco", "critico", "Mitologia grega", "Nenhum pretendente conseguiu sequer armar o arco. Ulisses atravessou 12 machados."],
+        ["Caladbolg", "mito", 46, "espada", "duplo", "Mitologia irlandesa", "A espada gigante que deixava valados e fendas e cortava o topo de três colinas."],
+        ["Lança de Saul", "mito", 42, "lanca", "critico", "Mitologia bíblica (1 Samuel 18)", "A lança real arremessada contra Davi — que se desviou duas vezes, para fúria do rei."],
+        ["Harpe de Perseu", "mito", 40, "foice", "critico", "Mitologia grega", "A espada de ouro curva que decapitou a Medusa."],
+        ["Espada de bronze de Aquiles", "mito", 38, "espada", "critico", "Mitologia grega", "Bronze forjado por Hefesto para o maior guerreiro dos gregos."],
+        ["Clava de Héracles", "mito", 32, "martelo", "atordoa", "Mitologia grega", "Um tronco de oliveira arrancado na mão grande. Simples e devastadora."],
+        ["Espada de Pedro", "mito", 32, "espada", "critico", "Mitologia bíblica (João 18:10)", "No Getsêmani, Pedro saca a espada e corta a orelha de Malco — e é repreendido na hora."],
+        ["Arco de Ártemis", "mito", 28, "arco", "critico", "Mitologia grega", "Arco de caça divino; flechas que trazem caça e doença, sem erro."],
+        ["Arco de Eros / Cupido", "mito", 12, "arco", "atordoa", "Mitologia greco-romana", "Flechas de amor e de ódio que atingem até deuses. Dano físico: quase nenhum. Dano emocional: total."]
+      ];
+
+      var WEAPONS = RAW.map(function (r, i) {
+        var special = r[7] || 0;
+        return {
+          id: i, name: r[0], origin: r[1], score: r[2], level: levelOf(r[2]),
+          rarity: rarityOf(r[2], special), power: combatPower(r[2]),
+          type: r[3], effect: r[4], source: r[5], flavor: r[6], special: special
+        };
+      });
+      var TOP10 = WEAPONS.filter(function (w) { return w.special; })
+        .sort(function (a, b) { return a.special - b.special; });
+      var BY_ID = {};
+      WEAPONS.forEach(function (w) { BY_ID[w.id] = w; });
+
+      var PACKS = [
+        {
+          id: "comum", name: "Pacote Comum", color: "#2ee6e6", icon: "espada",
+          desc: "<b>1 carta</b> aleatória das 165 armas. Boa pra encher a coleção e fundir cópias.",
+          weights: { comum: 45, rara: 35, epica: 15, lendaria: 4, mitica: 0.8, especial: 0.2 }
+        },
+        {
+          id: "lendario", name: "Pacote Lendário", color: "#ffb703", icon: "manopla",
+          desc: "<b>1 carta</b> com chances bem maiores de raridade alta.",
+          weights: { comum: 0, rara: 35, epica: 38, lendaria: 22, mitica: 4.5, especial: 0.5 }
+        },
+        {
+          id: "mitico", name: "Pacote Mítico", color: "#ff3d8a", icon: "raio",
+          desc: "<b>1 carta</b> do topo do ranking, com a maior chance de cair uma do <b>★ Top 10 especial</b>.",
+          weights: { comum: 0, rara: 0, epica: 35, lendaria: 42, mitica: 20, especial: 3 }
+        }
+      ];
+
+      var DIFFS = {
+        treino:    { label: "Treino",     reward: 120,  target: 18000,  spread: 0.55 },
+        heroi:     { label: "Herói",      reward: 300,  target: 55000,  spread: 0.6 },
+        lenda:     { label: "Lenda",      reward: 650,  target: 130000, spread: 0.55 },
+        impossivel:{ label: "Impossível", reward: 1500, target: 300000, spread: 0.5 }
+      };
+      var MAX_EQUIP = 12;
+      /* personagens fictícios do próprio jogo, para o ranking e a arena */
+      var NPC_DEFS = [
+        { name: "Guardião do Ranking", title: "O topo da montanha", center: 80 },
+        { name: "Doutor Power Scaling", title: "Calcula tudo, não perde nada", center: 77 },
+        { name: "Mestre das Teorias", title: "Cada teoria, uma arma", center: 74 },
+        { name: "A Lenda do Bairro", title: "Respeitada em três ruas", center: 71 },
+        { name: "Capitão Exagero", title: "Se é pouco, ele dobra", center: 68 },
+        { name: "O Rival Misterioso", title: "Ninguém viu o rosto", center: 65 },
+        { name: "Chefão Final (quase)", title: "Quase lá, sempre", center: 62 },
+        { name: "Vilão de Plantão", title: "Horário comercial do mal", center: 58 },
+        { name: "O Último Recurso", title: "Chamado só no desespero", center: 54 },
+        { name: "Desafiante Sem Rosto", title: "Chegou agora, já quer briga", center: 47 },
+        { name: "Estagiário do Multiverso", title: "Aprendendo a segurar a espada", center: 39 },
+        { name: "Colecionador de Tampinhas", title: "Começou ontem", center: 30 }
+      ];
+      var CHARACTERS = NPC_DEFS.map(function (def, idx) {
+        var pool = WEAPONS.filter(function (w) { return w.score >= def.center - 6 && w.score <= def.center + 6; })
+          .sort(function (a, b) { return a.score - b.score || a.name.localeCompare(b.name, "pt-BR"); });
+        var picks = [], step = pool.length / MAX_EQUIP, offset = (idx * 3) % Math.max(pool.length, 1);
+        for (var i = 0; i < MAX_EQUIP && pool.length; i++) {
+          var w = pool[Math.floor((offset + i * step) % pool.length)];
+          if (picks.indexOf(w) === -1) picks.push(w);
+        }
+        var guard = 0;
+        while (picks.length < MAX_EQUIP && guard++ < 500) {
+          var extra = pool[Math.floor(Math.random() * pool.length)];
+          if (extra && picks.indexOf(extra) === -1) picks.push(extra);
+        }
+        return {
+          id: "npc-" + idx, name: def.name, title: def.title, weapons: picks,
+          power: picks.reduce(function (sum, x) { return sum + x.power; }, 0)
+        };
+      });
+
+      /* ================= estado ================= */
+      var owned = {};        /* id -> quantidade de cópias */
+      var equipped = [];     /* ids equipados (máx. 12) */
+      var coins = 0, wins = 0, losses = 0, packsOpened = 0;
+      var rankFeedItems = [];
+      var prevPlayerRank = null;
+      var WIN_RANK_BONUS = 15000;
+      var filterOrigin = "all", sortMode = "power-desc";
+      var difficulty = "heroi";
+      var battle = null;
+
+      var els = {};
+      ["statCoins","statCards","statWins","statPacks","sidePoints","sideCards",
+       "homeName","homeTitle","homePower","homeRank","homeEquipped","homeCards","homeWins","homePacks",
+       "rankFeed","homeRankPreview","charRankList","profileStats",
+       "heroName","heroTitle","heroStage",
+       "slotCount","slotsGrid","powerNum","meter","meterFill","synergyText","btnAutoEquip",
+       "btnClearEquip","packsRow","revealEmpty","revealGrid","top10Grid","filters","sortSelect",
+       "collectionGrid","collectionEmpty","difficultyRow","youName","youSub","youHpFill",
+       "youHpText","youStage","enemyName","enemySub","enemyHpFill","enemyHpText",
+       "enemyStage","enemyWeapons","btnFight","battleHint","handZone","handLabel","hand",
+       "verdict","verdictLabel","verdictText","verdictSub","battleLog","rankingZone"
+      ].forEach(function (id) { els[id] = document.getElementById(id); });
+
+      /* ================= utilidades ================= */
+      function fmt(n) { return Math.round(n).toLocaleString("pt-BR"); }
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function copiesBonus(id) {
+        var c = owned[id] || 1;
+        return 1 + Math.min(Math.max(c - 1, 0), 5) * 0.05;
+      }
+      function effPower(w) { return Math.round(w.power * copiesBonus(w.id)); }
+
+      function equippedWeapons() { return equipped.map(function (id) { return BY_ID[id]; }); }
+      function synergyInfo() {
+        var counts = { anime: 0, mito: 0, pop: 0 };
+        equippedWeapons().forEach(function (w) { counts[w.origin]++; });
+        var bonus = 0, parts = [];
+        Object.keys(counts).forEach(function (o) {
+          if (counts[o] >= 3) {
+            bonus += 0.10;
+            parts.push(ORIGINS[o] + " ×" + counts[o]);
+          }
+        });
+        return { bonus: Math.min(bonus, 0.30), parts: parts };
+      }
+      function totalPower() {
+        var base = equippedWeapons().reduce(function (s, w) { return s + effPower(w); }, 0);
+        return Math.round(base * (1 + synergyInfo().bonus));
+      }
+      function heroTitleFor(power) {
+        if (power >= 5000000) return "Ameaça multiversal";
+        if (power >= 3000000) return "Ameaça universal";
+        if (power >= 1800000) return "Ameaça galáctica";
+        if (power >= 900000) return "Ameaça planetária";
+        if (power >= 450000) return "Matador de deuses (estagiário)";
+        if (power >= 180000) return "Caçador de monstros";
+        if (power >= 60000) return "Herói de bairro respeitado";
+        if (power > 0) return "Aventureiro de bairro";
+        return "Desarmado e otimista";
+      }
+
+      /* ================= carta (HTML) ================= */
+      function cardHtml(w, opts) {
+        opts = opts || {};
+        var r = RARITIES[w.rarity];
+        var tier = tierOf(w.score);
+        var count = owned[w.id] || 0;
+        var isEq = equipped.indexOf(w.id) !== -1;
+        var bonusPct = Math.round((copiesBonus(w.id) - 1) * 100);
+        var tag = opts.button ? "button" : "article";
+        var html = "<" + tag + ' class="card r-' + w.rarity + (isEq && opts.showEquipped !== false ? " equipped" : "") +
+          (opts.newCard ? " new-card" : "") + '" style="--rc:' + r.color + '"' +
+          (opts.delay ? ' data-delay="' + opts.delay + '"' : "") +
+          (opts.button ? ' type="button" data-card-id="' + w.id + '" aria-pressed="' + isEq + '"' : "") + ">";
+        if (opts.newFlag) html += '<span class="new-flag">NOVA!</span>';
+        html += '<div class="card-top"><span class="rarity-tag">' + r.label + '</span>' +
+          (w.special
+            ? '<span class="tier-tag" title="Categoria especial">★ #' + w.special + " do Top 10</span>"
+            : '<span class="tier-tag" title="Tier ' + tier.tier + '">Tier ' + tier.tier + "</span>") + "</div>";
+        html += '<div class="card-art">' + iconSvg(w.type);
+        if (isEq && opts.showEquipped !== false) html += '<span class="equipped-badge">EQUIPADA</span>';
+        if (count > 1) html += '<span class="count-badge" title="Cópias fundidas: +' + bonusPct + '% de força">×' + count + " · +" + bonusPct + "%</span>";
+        if (w.special) html += '<span class="special-rank">★ TOP 10 · #' + w.special + "</span>";
+        html += "</div>";
+        html += '<div class="card-name">' + esc(w.name) + "</div>";
+        html += '<div class="card-origin">' + (w.special ? "★ Especial · " : "") + ORIGINS[w.origin] + " · " + esc(w.source) + "</div>";
+        html += '<div class="card-flavor">' + esc(w.flavor) + "</div>";
+        html += '<div class="card-foot"><div class="card-power"><small>PODER · NÍVEL ' + w.level + "</small>" +
+          w.score + '<span class="score-max">/100</span><span class="force">força ' + fmt(effPower(w)) + "</span></div>" +
+          '<span class="effect-tag" title="' + EFFECTS[w.effect].desc + '">' + EFFECTS[w.effect].label + "</span></div>";
+        html += "</" + tag + ">";
+        return html;
+      }
+
+      /* ================= render: personagem ================= */
+      function renderHero() {
+        var power = totalPower();
+        var n = equipped.length;
+        document.documentElement.style.setProperty("--charge", Math.min(1, power / 4000000).toFixed(3));
+        els.slotCount.textContent = n + " de " + MAX_EQUIP;
+        els.powerNum.textContent = fmt(power);
+        els.heroTitle.textContent = heroTitleFor(power);
+        var pct = Math.min(100, (power / 7000000) * 100);
+        els.meterFill.style.width = pct + "%";
+        els.meter.setAttribute("aria-valuenow", String(Math.round(pct)));
+
+        var syn = synergyInfo();
+        if (syn.parts.length) {
+          els.synergyText.innerHTML = "Sinergia ativa: <b>+" + Math.round(syn.bonus * 100) + "%</b> (" +
+            syn.parts.join(" · ") + "). Três armas da mesma origem rendem bônus.";
+        } else if (n > 0) {
+          els.synergyText.textContent = "Dica: 3 armas da mesma origem (anime, mitologia ou filmes & animação) dão +10% de sinergia.";
+        } else {
+          els.synergyText.textContent = "Equipe armas da coleção para sair do zero. O multiverso agradece a pressa.";
+        }
+
+        var html = "";
+        for (var i = 0; i < MAX_EQUIP; i++) {
+          if (i < n) {
+            var w = BY_ID[equipped[i]];
+            html += '<button type="button" class="slot filled" data-slot-id="' + w.id +
+              '" style="--rc:' + RARITIES[w.rarity].color + '" title="' + esc(w.name) +
+              ' — poder ' + w.score + '/100, nível ' + w.level + '. Toque para tirar." aria-label="Tirar ' + esc(w.name) + '">' +
+              iconSvg(w.type) + "</button>";
+          } else {
+            html += '<div class="slot" aria-hidden="true">' + (i + 1) + "</div>";
+          }
+        }
+        els.slotsGrid.innerHTML = html;
+        els.btnClearEquip.disabled = n === 0;
+        renderStats();
+        renderFighterYou();
+      }
+
+      function renderStats() {
+        els.statCoins.textContent = fmt(coins);
+        els.statCards.textContent = Object.keys(owned).length + "/" + WEAPONS.length;
+        els.statWins.textContent = fmt(wins);
+        els.statPacks.textContent = fmt(packsOpened);
+        els.sidePoints.textContent = fmt(coins);
+        els.sideCards.textContent = Object.keys(owned).length + "/" + WEAPONS.length;
+      }
+
+      /* ================= ranking de personagens ================= */
+      function playerName() { return els.heroName.value.trim() || "Herói Sem Nome"; }
+      function playerRankPower() { return totalPower() + wins * WIN_RANK_BONUS; }
+      function characterRanking() {
+        var entries = CHARACTERS.map(function (c) {
+          return { id: c.id, name: c.name, title: c.title, weapons: c.weapons, power: c.power, isPlayer: false };
+        });
+        entries.push({
+          id: "voce", name: playerName(), title: heroTitleFor(totalPower()),
+          weapons: equippedWeapons(), power: playerRankPower(), isPlayer: true
+        });
+        entries.sort(function (a, b) { return b.power - a.power; });
+        entries.forEach(function (e, i) { e.rank = i + 1; });
+        return entries;
+      }
+      function playerRankEntry() {
+        return characterRanking().filter(function (e) { return e.isPlayer; })[0];
+      }
+      function pushFeed(html) {
+        rankFeedItems.unshift(html);
+        rankFeedItems = rankFeedItems.slice(0, 8);
+        renderFeed();
+      }
+      function renderFeed() {
+        els.rankFeed.innerHTML = rankFeedItems.map(function (item) { return "<li>" + item + "</li>"; }).join("");
+      }
+      function checkRankChange() {
+        var entry = playerRankEntry();
+        if (prevPlayerRank !== null && entry.rank !== prevPlayerRank) {
+          if (entry.rank < prevPlayerRank) {
+            pushFeed("<span class='up'>▲ Você subiu no ranking:</span> de <b>#" + prevPlayerRank + "</b> para <b>#" + entry.rank +
+              "</b>, com poder de ranking <b>" + fmt(entry.power) + "</b>.");
+          } else {
+            pushFeed("<span class='down'>▼ Você desceu no ranking:</span> de <b>#" + prevPlayerRank + "</b> para <b>#" + entry.rank +
+              "</b>, com poder de ranking <b>" + fmt(entry.power) + "</b>.");
+          }
+        }
+        prevPlayerRank = entry.rank;
+      }
+      function renderCharRanking() {
+        els.charRankList.innerHTML = characterRanking().map(function (e) {
+          var weapons = e.weapons.length
+            ? e.weapons.map(function (w) { return '<span class="cw"><b>' + w.score + "</b> " + esc(w.name) + "</span>"; }).join("")
+            : '<span class="cw">nenhuma arma equipada</span>';
+          return '<article class="char-row' + (e.isPlayer ? " you" : "") + (e.rank === 1 ? " top1" : "") + '">' +
+            '<div class="char-pos">#' + e.rank + "</div>" +
+            '<div><div class="char-name">' + esc(e.name) + (e.isPlayer ? '<span class="you-tag">VOCÊ</span>' : "") + "</div>" +
+            '<div class="char-title">' + esc(e.title) + " · " + e.weapons.length + (e.weapons.length === 1 ? " arma" : " armas") + "</div>" +
+            '<div class="char-weapons">' + weapons + "</div></div>" +
+            '<div class="char-side"><div class="char-power"><small>PODER NO RANKING</small>' + fmt(e.power) + "</div>" +
+            (e.isPlayer
+              ? '<button type="button" class="btn-ghost" data-goto="perfil">Editar perfil</button>'
+              : '<button type="button" class="btn-challenge" data-challenge="' + e.id + '">Desafiar</button>') +
+            "</div></article>";
+        }).join("");
+      }
+      function renderHomeProfile() {
+        var entry = playerRankEntry();
+        var total = characterRanking().length;
+        els.homeName.textContent = playerName();
+        els.homeTitle.textContent = heroTitleFor(totalPower());
+        els.homePower.textContent = fmt(totalPower());
+        els.homeRank.textContent = "#" + entry.rank + " de " + total;
+        els.homeEquipped.textContent = equipped.length + "/" + MAX_EQUIP;
+        els.homeCards.textContent = Object.keys(owned).length + "/" + WEAPONS.length;
+        els.homeWins.textContent = fmt(wins);
+        els.homePacks.textContent = fmt(packsOpened);
+        var ranking = characterRanking();
+        var preview = ranking.slice(0, 5);
+        if (!preview.some(function (e) { return e.isPlayer; })) preview.push(entry);
+        els.homeRankPreview.innerHTML = preview.map(function (e) {
+          return '<div class="mini-rank-row' + (e.isPlayer ? " you" : "") + '"><span class="pos">#' + e.rank + "</span>" +
+            "<span>" + esc(e.name) + (e.isPlayer ? '<span class="you-tag">VOCÊ</span>' : "") + "</span>" +
+            '<span class="pow">' + fmt(e.power) + "</span></div>";
+        }).join("");
+        renderFeed();
+        var ownedList = Object.keys(owned).map(function (id) { return BY_ID[id]; });
+        var copies = Object.keys(owned).reduce(function (sum, id) { return sum + owned[id]; }, 0);
+        var strongest = ownedList.slice().sort(function (a, b) { return effPower(b) - effPower(a); })[0];
+        var rows = [
+          ["Cartas descobertas", Object.keys(owned).length + " de " + WEAPONS.length],
+          ["Cartas no total (com cópias)", fmt(copies)],
+          ["Armas equipadas", equipped.length + " de " + MAX_EQUIP],
+          ["Poder total", fmt(totalPower())],
+          ["Poder no ranking", fmt(playerRankPower()) + " (#" + entry.rank + " de " + total + ")"],
+          ["Título", heroTitleFor(totalPower())],
+          ["Vitórias / derrotas na arena", wins + " / " + losses],
+          ["Pacotes abertos", fmt(packsOpened)],
+          ["Pontos do jogo", fmt(coins)],
+          ["Arma mais forte", strongest ? strongest.name + " · poder " + strongest.score + "/100" : "—"]
+        ];
+        els.profileStats.innerHTML = rows.map(function (r) {
+          return '<div class="profile-stat"><span>' + r[0] + "</span><b>" + esc(r[1]) + "</b></div>";
+        }).join("");
+      }
+
+      /* ================= espera de 24h entre pacotes =================
+         Só o horário da última abertura fica guardado no navegador,
+         para fechar/recarregar não zerar a espera. A coleção continua
+         sem salvamento, como antes. */
+      var PACK_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+      var PACK_LS_KEY = "arsenal-impossivel-ultimo-pacote";
+      var lastPackOpenedAt = null;
+      var wasPackLocked = false;
+      try {
+        var storedPackAt = Number(localStorage.getItem(PACK_LS_KEY));
+        if (isFinite(storedPackAt) && storedPackAt > 0) lastPackOpenedAt = storedPackAt;
+      } catch (e) { /* sem acesso ao armazenamento: a espera vale nesta sessão */ }
+      function packCooldownRemaining() {
+        if (!lastPackOpenedAt) return 0;
+        return Math.max(0, lastPackOpenedAt + PACK_COOLDOWN_MS - Date.now());
+      }
+      function fmtCountdown(ms) {
+        var total = Math.ceil(ms / 1000);
+        var h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), sec = total % 60;
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        return pad(h) + ":" + pad(m) + ":" + pad(sec);
+      }
+      function fmtPackDate(ts) {
+        var d = new Date(ts);
+        return d.toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" }) +
+          " às " + d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      }
+      function updatePackCooldown() {
+        var remaining = packCooldownRemaining();
+        var locked = remaining > 0;
+        var countdown = locked ? fmtCountdown(remaining) : "";
+        var nextAt = lastPackOpenedAt ? lastPackOpenedAt + PACK_COOLDOWN_MS : null;
+        var label, timer, text, when;
+        if (locked) {
+          label = "Próximo pacote gratuito em";
+          timer = countdown;
+          text = "Você já abriu um pacote. <b>Todos os pacotes ficam bloqueados por 24 horas</b> contadas da abertura — fechar ou recarregar a página não zera a espera, e não há atalho pago para pular.";
+          when = "Libera em " + fmtPackDate(nextAt);
+        } else if (lastPackOpenedAt) {
+          label = "Pacote gratuito liberado";
+          timer = "Liberado agora";
+          text = "A espera de 24 horas acabou. Você já pode abrir um novo pacote grátis de 1 carta — ao abrir, a contagem de <b>24 horas</b> recomeça.";
+          when = "1 carta grátis esperando você";
+        } else {
+          label = "Pacote gratuito liberado";
+          timer = "Liberado agora";
+          text = "Seu primeiro pacote é imediato: escolha um pacote e abra 1 carta grátis. Depois dessa abertura, todos os pacotes ficam bloqueados por <b>24 horas</b>.";
+          when = "1 carta grátis esperando você";
+        }
+        Array.prototype.forEach.call(document.querySelectorAll("[data-cooldown]"), function (box) {
+          box.classList.toggle("locked", locked);
+          box.querySelector("[data-cooldown-label]").textContent = label;
+          box.querySelector("[data-cooldown-timer]").textContent = timer;
+          box.querySelector("[data-cooldown-text]").innerHTML = text;
+          box.querySelector("[data-cooldown-when]").textContent = when;
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-cooldown-short]"), function (el) {
+          el.textContent = locked ? countdown : "Liberado";
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-pack]"), function (btn) {
+          btn.disabled = locked;
+          btn.textContent = locked ? "Aguarde " + countdown : "Abrir pacote · 1 carta";
+          var packEl = btn.closest(".pack");
+          if (packEl) packEl.classList.toggle("locked", locked);
+        });
+        if (typeof packEls !== "undefined" && packEls.packAgain) {
+          packEls.packAgain.disabled = locked;
+          packEls.packAgain.textContent = locked ? "Aguarde " + countdown : "Abrir outro pacote";
+        }
+        if (packsOpened === 0 && els.revealEmpty) {
+          var state = locked ? "locked:" + fmtPackDate(nextAt) : "open";
+          if (els.revealEmpty.getAttribute("data-cooldown-state") !== state) {
+            els.revealEmpty.setAttribute("data-cooldown-state", state);
+            els.revealEmpty.innerHTML = locked
+              ? "<b>Seu próximo pacote ainda está em espera.</b> Ele libera em " + fmtPackDate(nextAt) +
+                " — a contagem regressiva está logo acima. Enquanto isso, você já começa com um kit inicial na coleção."
+              : "<b>Nenhum pacote aberto ainda nesta rodada.</b> Você já começa com um kit inicial na coleção. Abra um pacote grátis de 1 carta e veja a sorte trabalhar.";
+          }
+        }
+        if (wasPackLocked && !locked && lastPackOpenedAt) {
+          pushFeed("<b>Pacote liberado:</b> a espera de 24 horas acabou. Abra um novo pacote grátis de 1 carta na aba Pacotes.");
+        }
+        wasPackLocked = locked;
+        return locked;
+      }
+
+      /* ================= render: pacotes ================= */
+      function renderPacks() {
+        els.packsRow.innerHTML = PACKS.map(function (p) {
+          return '<div class="pack" style="--pc:' + p.color + '">' +
+            '<div class="pack-art" aria-hidden="true">' +
+              '<div class="mini-card">' + iconSvg(p.icon) + "</div>" +
+            "</div>" +
+            "<h3>" + p.name + "</h3><p>" + p.desc + "</p>" +
+            '<div class="price-row"><span class="price-free">GRÁTIS · 1 carta por pacote</span></div>' +
+            '<button type="button" class="btn-open" data-pack="' + p.id + '">Abrir pacote · 1 carta</button>' +
+            "</div>";
+        }).join("");
+        updatePackCooldown();
+      }
+
+      function drawRarity(weights) {
+        var total = 0, k;
+        for (k in weights) total += weights[k];
+        var roll = Math.random() * total;
+        for (k in weights) { roll -= weights[k]; if (roll <= 0) return k; }
+        return "comum";
+      }
+      function randomOfRarity(rarity) {
+        var pool = WEAPONS.filter(function (w) { return w.rarity === rarity; });
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+      /* ================= animação de abertura de pacote ================= */
+      var packEls = {};
+      ["packOverlay","packStage","packFlash","packSkip","revealBanner","foilPack","foilIcon",
+       "foilName","flipWrap","flipFront","particles","packHint","revealPlate","revealName",
+       "revealChips","revealActions","packAgain","packClose"
+      ].forEach(function (id) { packEls[id] = document.getElementById(id); });
+      var packAnim = null;
+
+      function packLater(fn, ms) {
+        packAnim.timers.push(setTimeout(fn, ms));
+      }
+      function clearPackTimers() {
+        if (!packAnim) return;
+        packAnim.timers.forEach(function (t) { clearTimeout(t); });
+        packAnim.timers = [];
+      }
+      function burstParticles(count, spread) {
+        var colors = [packAnim.color, "#ffffff", "#ffb703", packAnim.pack.color];
+        var shapes = ["round", "star", ""];
+        for (var i = 0; i < count; i++) {
+          var p = document.createElement("span");
+          var angle = Math.random() * Math.PI * 2;
+          /* explosão proporcional à menor dimensão da tela */
+          var dist = (70 + Math.random() * spread) *
+            Math.min(1, Math.min(window.innerWidth, window.innerHeight) / 720);
+          p.className = "particle " + shapes[i % shapes.length];
+          p.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+          p.style.setProperty("--ty", (Math.sin(angle) * dist - 40) + "px");
+          p.style.setProperty("--rot", Math.round(Math.random() * 540 - 270) + "deg");
+          p.style.setProperty("--size", (5 + Math.random() * 9) + "px");
+          p.style.setProperty("--dur", (0.7 + Math.random() * 0.5) + "s");
+          p.style.setProperty("--pcolor", colors[i % colors.length]);
+          packEls.particles.appendChild(p);
+        }
+        setTimeout(function () { packEls.particles.innerHTML = ""; }, 1400);
+      }
+      function flashPack() {
+        packEls.packFlash.classList.remove("flashing");
+        void packEls.packFlash.offsetWidth;
+        packEls.packFlash.classList.add("flashing");
+      }
+      function fillRevealPlate() {
+        var w = packAnim.weapon, r = RARITIES[w.rarity];
+        var banner = w.special ? "★ TOP 10 ESPECIAL ★"
+          : w.rarity === "mitica" ? "CARTA MÍTICA!"
+          : w.rarity === "lendaria" ? "LENDÁRIA!"
+          : w.rarity === "epica" ? "Épica!"
+          : w.rarity === "rara" ? "Rara"
+          : "Carta comum";
+        packEls.revealBanner.textContent = banner;
+        packEls.revealName.textContent = w.name;
+        var chips = '<span class="reveal-chip">' + r.label + "</span>" +
+          '<span class="reveal-chip">Nível <b>' + w.level + "</b></span>" +
+          '<span class="reveal-chip">Poder <b>' + w.score + "/100</b></span>";
+        if (w.special) chips += '<span class="reveal-chip">★ nº <b>' + w.special + "</b> do Top 10</span>";
+        if (packAnim.isNew) {
+          chips += '<span class="reveal-chip new-chip">NOVA na coleção!</span>';
+        } else {
+          chips += '<span class="reveal-chip">Cópia fundida <b>×' + owned[w.id] +
+            " · +" + Math.round((copiesBonus(w.id) - 1) * 100) + "%</b></span>";
+        }
+        packEls.revealChips.innerHTML = chips;
+      }
+      function finishReveal() {
+        if (!packAnim || packAnim.phase === "revealed") return;
+        packAnim.phase = "revealed";
+        fillRevealPlate();
+        packEls.foilPack.classList.add("gone");
+        packEls.packHint.classList.add("hidden");
+        packEls.flipWrap.classList.remove("charging");
+        packEls.flipWrap.classList.add("out", "flipped");
+        packEls.flipWrap.removeAttribute("aria-hidden");
+        packEls.packOverlay.classList.add("revealed", "rays-on");
+        packEls.revealBanner.classList.add("show");
+        packEls.revealPlate.classList.add("show");
+        packEls.revealActions.classList.add("show");
+        packEls.packSkip.textContent = "Fechar";
+        packEls.packClose.focus({ preventScroll: true });
+      }
+      function tearPack() {
+        if (!packAnim || packAnim.phase !== "sealed") return;
+        packAnim.phase = "tearing";
+        var rank = packAnim.rank;
+        packEls.foilPack.classList.add("tearing");
+        packEls.packHint.classList.add("hidden");
+        packEls.packSkip.textContent = "Pular animação";
+        flashPack();
+        burstParticles([14, 20, 28, 40, 56, 74][rank - 1], 120 + rank * 26);
+        if (rank >= 3) packEls.packOverlay.classList.add("rays-on");
+        packLater(function () {
+          packEls.foilPack.classList.add("gone");
+          packEls.flipWrap.classList.add("out");
+          if (rank >= 4) packEls.flipWrap.classList.add("charging");
+        }, 430);
+        var suspense = [780, 880, 1030, 1230, 1530, 1830][rank - 1];
+        packLater(function () {
+          packEls.flipWrap.classList.remove("charging");
+          packEls.flipWrap.classList.add("flipped");
+          packEls.packOverlay.classList.add("rays-on");
+          if (rank >= 5) {
+            flashPack();
+            burstParticles(rank === 6 ? 60 : 44, 210);
+            packEls.packStage.classList.remove("stage-shake");
+            void packEls.packStage.offsetWidth;
+            packEls.packStage.classList.add("stage-shake");
+          }
+        }, suspense);
+        packLater(finishReveal, suspense + 640);
+      }
+      function skipPackAnim() {
+        if (!packAnim) return;
+        if (packAnim.phase === "revealed") { closePackOverlay(); return; }
+        clearPackTimers();
+        packEls.flipWrap.classList.add("instant");
+        finishReveal();
+      }
+      function closePackOverlay() {
+        if (!packAnim) return;
+        clearPackTimers();
+        packEls.particles.innerHTML = "";
+        packEls.packOverlay.classList.remove("open", "revealed", "rays-on");
+        packEls.packOverlay.hidden = true;
+        document.body.style.overflow = "";
+        document.documentElement.style.overflow = "";
+        packAnim = null;
+        els.revealGrid.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      function openPack(pack) {
+        if (packAnim) return;
+        if (packCooldownRemaining() > 0) { updatePackCooldown(); return; }
+        lastPackOpenedAt = Date.now();
+        try { localStorage.setItem(PACK_LS_KEY, String(lastPackOpenedAt)); } catch (e) {}
+        var w = randomOfRarity(drawRarity(pack.weights));
+        packsOpened++;
+        var isNew = !owned[w.id];
+        owned[w.id] = (owned[w.id] || 0) + 1;
+        els.revealEmpty.hidden = true;
+        els.revealGrid.innerHTML = cardHtml(w, { newCard: true, newFlag: isNew });
+        renderAll();
+        updatePackCooldown();
+
+        var r = RARITIES[w.rarity];
+        packAnim = {
+          pack: pack, weapon: w, isNew: isNew, phase: "sealed",
+          rank: r.rank, color: r.color, timers: []
+        };
+        var ov = packEls.packOverlay;
+        ov.className = "pack-overlay open rarity-" + r.rank;
+        ov.style.setProperty("--pc", pack.color);
+        ov.style.setProperty("--rc", r.color);
+        ov.hidden = false;
+        packEls.particles.innerHTML = "";
+        packEls.foilIcon.innerHTML = iconSvg(pack.icon);
+        packEls.foilName.textContent = pack.name;
+        packEls.foilPack.className = "foil-pack";
+        packEls.foilPack.setAttribute("aria-label", "Rasgar o " + pack.name);
+        packEls.flipWrap.className = "flip-wrap";
+        packEls.flipWrap.setAttribute("aria-hidden", "true");
+        packEls.flipFront.innerHTML = cardHtml(w, { newFlag: isNew });
+        packEls.revealBanner.className = "reveal-banner";
+        packEls.revealBanner.textContent = "";
+        packEls.revealPlate.className = "reveal-plate";
+        packEls.revealActions.className = "reveal-actions";
+        packEls.packHint.classList.remove("hidden");
+        packEls.packSkip.textContent = "Pular animação";
+        document.body.style.overflow = "hidden";
+        document.documentElement.style.overflow = "hidden";
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          finishReveal();
+        } else {
+          packEls.foilPack.focus({ preventScroll: true });
+        }
+      }
+      packEls.foilPack.addEventListener("click", tearPack);
+      packEls.packSkip.addEventListener("click", skipPackAnim);
+      packEls.packClose.addEventListener("click", closePackOverlay);
+      packEls.packAgain.addEventListener("click", function () {
+        if (!packAnim) return;
+        if (packCooldownRemaining() > 0) { updatePackCooldown(); return; }
+        var pack = packAnim.pack;
+        clearPackTimers();
+        packEls.particles.innerHTML = "";
+        packAnim = null;
+        openPack(pack);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!packAnim) return;
+        if (e.key === "Escape") skipPackAnim();
+      });
+
+      /* ================= render: coleção ================= */
+      function renderCollection() {
+        var list = Object.keys(owned).map(function (id) { return BY_ID[id]; });
+        if (filterOrigin === "especial") list = list.filter(function (w) { return w.special; });
+        else if (filterOrigin !== "all") list = list.filter(function (w) { return !w.special && w.origin === filterOrigin; });
+        list.sort(function (a, b) {
+          if (sortMode === "power-asc") return effPower(a) - effPower(b);
+          if (sortMode === "rarity") return RARITIES[b.rarity].rank - RARITIES[a.rarity].rank || effPower(b) - effPower(a);
+          if (sortMode === "name") return a.name.localeCompare(b.name, "pt-BR");
+          return effPower(b) - effPower(a);
+        });
+        els.collectionGrid.innerHTML = list.map(function (w) { return cardHtml(w, { button: true }); }).join("");
+        els.collectionEmpty.hidden = list.length > 0;
+        els.collectionEmpty.textContent = filterOrigin === "especial"
+          ? "Nenhuma carta do ★ Top 10 especial ainda. Elas são as mais raras dos pacotes — o Pacote Mítico, de 1 carta, tem a maior chance."
+          : "Nenhuma carta dessa origem ainda. Abra seu pacote grátis de 1 carta na aba Pacotes quando ele estiver liberado e volte aqui.";
+      }
+
+      function toggleEquip(id) {
+        var idx = equipped.indexOf(id);
+        if (idx !== -1) {
+          equipped.splice(idx, 1);
+        } else {
+          if (equipped.length >= MAX_EQUIP) {
+            els.synergyText.innerHTML = "<b>Limite de 12 armas atingido.</b> Tire uma dos espaços acima para trocar.";
+            switchView("perfil");
+            return;
+          }
+          equipped.push(id);
+        }
+        renderAll();
+      }
+
+      /* ================= render: categoria especial (Top 10) ================= */
+      function renderTop10() {
+        els.top10Grid.innerHTML = TOP10.map(function (w) {
+          var has = !!owned[w.id];
+          var isEq = equipped.indexOf(w.id) !== -1;
+          var tag = has ? "button" : "div";
+          return "<" + tag + ' class="top10-item' + (has ? "" : " locked") + (isEq ? " equipped" : "") + '"' +
+            (has ? ' type="button" data-top10-id="' + w.id + '" aria-pressed="' + isEq + '"' : "") + ">" +
+            '<div class="top10-pos">★ #' + w.special + "</div>" +
+            '<div class="top10-art">' + iconSvg(w.type) + "</div>" +
+            '<div class="top10-name">' + esc(w.name) + "</div>" +
+            '<div class="top10-meta">' + ORIGINS[w.origin] + " · " + esc(w.source) + "<br>" +
+            (has ? '<span class="owned">na coleção' + (owned[w.id] > 1 ? " ×" + owned[w.id] : "") + (isEq ? " · equipada" : " · toque p/ equipar") + "</span>" : "não descoberta") + "</div>" +
+            '<div class="top10-score"><small>PODER · NÍVEL ' + w.level + "</small><br>" + w.score + "/100</div>" +
+            "</" + tag + ">";
+        }).join("");
+      }
+
+      /* ================= render: ranking ================= */
+      function rankRow(w, pos) {
+        var has = !!owned[w.id];
+        return '<div class="rank-row' + (has ? "" : " locked") + '" style="--rc:' + RARITIES[w.rarity].color + '">' +
+          '<div class="r-icon">' + iconSvg(w.type) + "</div>" +
+          '<div><div class="r-name">' + (pos ? '<span class="r-pos">★ #' + pos + "</span> " : "") + esc(w.name) + "</div>" +
+          '<div class="r-meta">' + ORIGINS[w.origin] + " · " + esc(w.source) + " · " + RARITIES[w.rarity].label +
+          (has ? ' · <span class="owned">na coleção' + (owned[w.id] > 1 ? " ×" + owned[w.id] : "") + "</span>" : " · não descoberta") +
+          "</div></div>" +
+          '<div class="r-power">' + w.score + "/100<small>nível " + w.level + " · força " + fmt(w.power) + "</small></div></div>";
+      }
+      function renderRanking() {
+        var sorted = WEAPONS.slice().sort(function (a, b) { return b.score - a.score || a.name.localeCompare(b.name, "pt-BR"); });
+        var specialHtml = '<div class="tier-group rank-group-special"><div class="tier-head">' +
+          '<span class="tier-letter" style="--tc:#ffe45e">★ TOP 10</span>' +
+          '<span class="tier-desc"><b>Categoria especial</b> — as 10 mais fortes da lista, poder 90–100, níveis 9–10, fora dos tiers comuns</span></div>' +
+          '<div class="rank-list">' +
+          TOP10.map(function (w) { return rankRow(w, w.special); }).join("") +
+          "</div></div>";
+        els.rankingZone.innerHTML = specialHtml + TIERS.map(function (t) {
+          var rows = sorted.filter(function (w) { return !w.special && tierOf(w.score).tier === t.tier; });
+          if (!rows.length) return "";
+          var html = '<div class="tier-group"><div class="tier-head">' +
+            '<span class="tier-letter" style="--tc:' + t.color + '">' + t.tier + "</span>" +
+            '<span class="tier-desc">' + t.desc + " · " + rows.length + (rows.length === 1 ? " arma" : " armas") + "</span></div>" +
+            '<div class="rank-list">';
+          html += rows.map(function (w) { return rankRow(w, 0); }).join("");
+          return html + "</div></div>";
+        }).join("");
+      }
+
+      function renderAll() {
+        renderHero();
+        renderTop10();
+        renderCollection();
+        renderRanking();
+        checkRankChange();
+        renderCharRanking();
+        renderHomeProfile();
+        updateBattleHint();
+      }
+
+      /* ================= abas laterais ================= */
+      function switchView(name) {
+        Array.prototype.forEach.call(document.querySelectorAll(".view"), function (v) {
+          v.classList.toggle("active", v.id === "view-" + name);
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function (b) {
+          var active = b.getAttribute("data-view") === name;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ================= arena ================= */
+      function renderFighterYou() {
+        els.youName.textContent = els.heroName.value.trim() || "Herói Sem Nome";
+        els.youSub.textContent = equipped.length + (equipped.length === 1 ? " arma" : " armas") +
+          " · poder " + fmt(totalPower());
+        if (!battle) {
+          els.youHpFill.style.width = "100%";
+          els.youHpText.textContent = "HP —";
+        }
+      }
+      function updateBattleHint() {
+        if (battle && !battle.over) return;
+        if (equipped.length === 0) {
+          els.battleHint.innerHTML = "Equipe pelo menos <b>1 arma</b> na coleção para entrar na arena. Com 12, a coisa fica séria.";
+          els.btnFight.disabled = true;
+        } else if (equipped.length < MAX_EQUIP) {
+          els.battleHint.innerHTML = "Você entra com <b>" + equipped.length + " de 12 armas</b>. Dá pra lutar assim, mas o oponente vem com o arsenal cheio…";
+          els.btnFight.disabled = false;
+        } else {
+          els.battleHint.innerHTML = "Arsenal completo: <b>12 armas</b>. O oponente já está suando frio.";
+          els.btnFight.disabled = false;
+        }
+      }
+
+      function makeEnemy(diff) {
+        var ranking = characterRanking();
+        var playerIdx = ranking.findIndex(function (e) { return e.isPlayer; });
+        var pool;
+        if (diff === "treino") pool = ranking.slice(playerIdx + 1);
+        else if (diff === "lenda") pool = ranking.slice(0, Math.max(playerIdx, 1));
+        else if (diff === "impossivel") pool = ranking.slice(0, 3);
+        else pool = ranking.filter(function (e, i) { return !e.isPlayer && Math.abs(i - playerIdx) <= 2; });
+        pool = pool.filter(function (e) { return !e.isPlayer; });
+        if (!pool.length) pool = ranking.filter(function (e) { return !e.isPlayer; });
+        var chosen = pool[Math.floor(Math.random() * pool.length)];
+        var npc = CHARACTERS.filter(function (c) { return c.id === chosen.id; })[0];
+        return enemyFromCharacter(npc, DIFFS[diff].label, DIFFS[diff].reward);
+      }
+      function enemyFromCharacter(npc, diffLabel, reward) {
+        var entry = characterRanking().filter(function (e) { return e.id === npc.id; })[0];
+        return {
+          id: npc.id, name: npc.name, title: npc.title, weapons: npc.weapons,
+          power: npc.power, revealed: {}, rank: entry ? entry.rank : null,
+          diffLabel: diffLabel,
+          reward: reward || Math.min(1500, Math.max(80, Math.round(npc.power / 6000)))
+        };
+      }
+      function hpFor(power) { return Math.round(900 + power / 380); }
+
+      function log(html, cls) {
+        var p = document.createElement("p");
+        if (cls) p.className = cls;
+        p.innerHTML = html;
+        els.battleLog.appendChild(p);
+        els.battleLog.scrollTop = els.battleLog.scrollHeight;
+      }
+      function shake(el) {
+        el.classList.remove("shake");
+        void el.offsetWidth;
+        el.classList.add("shake");
+      }
+      function renderBattleHp() {
+        var youPct = Math.max(0, (battle.youHp / battle.youMax) * 100);
+        var foePct = Math.max(0, (battle.foeHp / battle.foeMax) * 100);
+        els.youHpFill.style.width = youPct + "%";
+        els.enemyHpFill.style.width = foePct + "%";
+        els.youHpText.textContent = "HP " + fmt(Math.max(0, battle.youHp)) + " / " + fmt(battle.youMax) +
+          (battle.youGuard === "vinganca" ? " · Marca de Caim ativa" : battle.youGuard ? " · escudo ativo" : "");
+        els.enemyHpText.textContent = "HP " + fmt(Math.max(0, battle.foeHp)) + " / " + fmt(battle.foeMax) +
+          (battle.foeBurn > 0 ? " · queimando" : "") +
+          (battle.foeGuard === "vinganca" ? " · Marca de Caim ativa" : battle.foeGuard ? " · escudo ativo" : "");
+      }
+
+      function startBattle(npc) {
+        if (equipped.length === 0) { updateBattleHint(); return; }
+        var enemy = npc ? enemyFromCharacter(npc, "Desafio do ranking") : makeEnemy(difficulty);
+        var youPower = totalPower();
+        battle = {
+          enemy: enemy, over: false, turn: 1,
+          youMax: hpFor(youPower), youHp: hpFor(youPower),
+          foeMax: hpFor(enemy.power), foeHp: hpFor(enemy.power),
+          youGuard: null, foeGuard: null, foeBurn: 0, fury: {}, busy: false
+        };
+        els.enemyName.textContent = enemy.name;
+        els.enemySub.textContent = "#" + enemy.rank + " no ranking · 12 armas · poder " + fmt(enemy.power) + " · " + enemy.diffLabel;
+        els.enemyWeapons.innerHTML = "";
+        els.verdict.className = "verdict";
+        els.battleLog.hidden = false;
+        els.battleLog.innerHTML = "";
+        els.btnFight.disabled = true;
+        els.btnFight.textContent = "Batalha em andamento…";
+        els.battleHint.innerHTML = "";
+        log("<span class='sys'>Turno 1 —</span> <b>" + esc(enemy.name) + "</b> (#" + enemy.rank + " no ranking) entrou na arena com 12 armas e poder " +
+          fmt(enemy.power) + ". As armas dele se revelam conforme ele ataca.", "sys");
+        renderBattleHp();
+        drawHand();
+      }
+
+      function drawHand() {
+        var pool = shuffle(equippedWeapons());
+        var hand = pool.slice(0, Math.min(3, pool.length));
+        els.handZone.hidden = false;
+        els.handLabel.textContent = "Turno " + battle.turn + " — escolha sua arma para atacar";
+        els.hand.innerHTML = hand.map(function (w) {
+          return cardHtml(w, { button: true, showEquipped: false });
+        }).join("");
+        Array.prototype.forEach.call(els.hand.querySelectorAll("[data-card-id]"), function (btn) {
+          btn.addEventListener("click", function () { playerAttack(BY_ID[btn.getAttribute("data-card-id")]); });
+        });
+      }
+
+      function strike(weapon, power, attackerName, opts) {
+        opts = opts || {};
+        var critChance = weapon.effect === "critico" ? 0.38 : 0.10;
+        var crit = Math.random() < critChance;
+        var dmg = (power / 95) * (0.85 + Math.random() * 0.3);
+        if (opts.furyStacks) dmg *= 1 + opts.furyStacks * 0.15;
+        if (crit) dmg *= 1.8;
+        return { dmg: Math.round(dmg), crit: crit };
+      }
+
+      function playerAttack(w) {
+        if (!battle || battle.over || battle.busy) return;
+        battle.busy = true;
+        els.handZone.hidden = true;
+
+        /* queimadura do turno anterior */
+        if (battle.foeBurn > 0) {
+          var burnDmg = Math.round(battle.foeMax * 0.035);
+          battle.foeHp -= burnDmg;
+          battle.foeBurn--;
+          log("<b>" + esc(battle.enemy.name) + "</b> sofre <span class='dmg'>" + fmt(burnDmg) + "</span> de queimadura.", "foe");
+          if (checkEnd()) return;
+        }
+
+        var furyStacks = battle.fury[w.id] || 0;
+        var hit = strike(w, effPower(w), null, { furyStacks: furyStacks });
+        /* a Marca de Caim não é ofensiva: o dano direto é só o aviso */
+        if (w.effect === "vinganca") hit.dmg = Math.round(hit.dmg * 0.35);
+        var guardNote = "", retaliation = 0;
+        if (battle.foeGuard) {
+          var rawDmg = hit.dmg;
+          if (battle.foeGuard === "vinganca") {
+            hit.dmg = Math.round(rawDmg * 0.3);
+            retaliation = Math.round(rawDmg * 0.1) * 7;
+            guardNote = " A Marca de Caim dele absorve 70% do golpe — e a vingança vem sete vezes: <span class='dmg'>" +
+              fmt(retaliation) + "</span> de dano de volta em você.";
+          } else {
+            hit.dmg = Math.round(rawDmg * 0.5);
+            guardNote = " O escudo dele absorveu metade.";
+          }
+          battle.foeGuard = null;
+        }
+        battle.foeHp -= hit.dmg;
+        if (retaliation) battle.youHp -= retaliation;
+        shake(els.enemyStage);
+        var msg = "<b>Você</b> ataca com <b>" + esc(w.name) + "</b>: <span class='dmg'>" + fmt(hit.dmg) + "</span> de dano" +
+          (hit.crit ? " <span class='crit'>CRÍTICO!</span>" : "") + "." + guardNote;
+        if (w.effect === "furia") {
+          battle.fury[w.id] = furyStacks + 1;
+          msg += " Fúria acumulada: +" + ((furyStacks + 1) * 15) + "% no próximo uso.";
+        }
+        if (w.effect === "vampiro") {
+          var heal = Math.round(hit.dmg * 0.25);
+          battle.youHp = Math.min(battle.youMax, battle.youHp + heal);
+          msg += " Vampiro: você recupera <span class='dmg'>" + fmt(heal) + "</span> de HP.";
+        }
+        if (w.effect === "escudo") {
+          battle.youGuard = "escudo";
+          msg += " Escudo erguido: o próximo dano recebido cai pela metade.";
+        }
+        if (w.effect === "vinganca") {
+          battle.youGuard = "vinganca";
+          msg += " A marca está sobre você: o próximo golpe sofrido perde 70% da força, e quem atacar recebe sete retaliações.";
+        }
+        if (w.effect === "queima") {
+          battle.foeBurn = 2;
+          msg += " O rival fica queimando por 2 turnos.";
+        }
+        log(msg, "you");
+        renderBattleHp();
+        if (checkEnd()) return;
+
+        var stunned = false;
+        if (w.effect === "duplo" && Math.random() < 0.4) {
+          var extra = Math.round(hit.dmg * 0.5);
+          battle.foeHp -= extra;
+          log("<b>Golpe duplo!</b> " + esc(w.name) + " bate de novo: <span class='dmg'>" + fmt(extra) + "</span> de dano.", "you");
+          renderBattleHp();
+          if (checkEnd()) return;
+        }
+        if (w.effect === "atordoa" && Math.random() < 0.35) stunned = true;
+
+        setTimeout(function () { enemyTurn(stunned); }, 650);
+      }
+
+      function enemyTurn(stunned) {
+        if (!battle || battle.over) return;
+        if (stunned) {
+          log("<b>" + esc(battle.enemy.name) + "</b> está atordoado e perde o turno. A plateia vai à loucura.", "foe");
+        } else {
+          var w = battle.enemy.weapons[Math.floor(Math.random() * battle.enemy.weapons.length)];
+          if (!battle.enemy.revealed[w.id]) {
+            battle.enemy.revealed[w.id] = true;
+            var chip = document.createElement("span");
+            chip.className = "ew";
+            chip.innerHTML = "<b>" + RARITIES[w.rarity].label + "</b> " + esc(w.name);
+            els.enemyWeapons.appendChild(chip);
+          }
+          var hit = strike(w, w.power);
+          var dmg = hit.dmg;
+          /* a Marca de Caim não é ofensiva: o dano direto é só o aviso */
+          if (w.effect === "vinganca") dmg = Math.round(dmg * 0.35);
+          var shieldNote = "", retaliation = 0;
+          if (battle.youGuard) {
+            var rawDmg = dmg;
+            if (battle.youGuard === "vinganca") {
+              dmg = Math.round(rawDmg * 0.3);
+              retaliation = Math.round(rawDmg * 0.1) * 7;
+              shieldNote = " Sua Marca de Caim absorve 70% do golpe — e a vingança vem sete vezes: <span class='dmg'>" +
+                fmt(retaliation) + "</span> de dano de volta no atacante.";
+            } else {
+              dmg = Math.round(rawDmg * 0.5);
+              shieldNote = " Seu escudo absorveu metade.";
+            }
+            battle.youGuard = null;
+          }
+          battle.youHp -= dmg;
+          if (retaliation) battle.foeHp -= retaliation;
+          shake(els.youStage);
+          var msg = "<b>" + esc(battle.enemy.name) + "</b> revida com <b>" + esc(w.name) + "</b>: <span class='dmg'>" +
+            fmt(dmg) + "</span> de dano" + (hit.crit ? " <span class='crit'>CRÍTICO!</span>" : "") + "." + shieldNote;
+          if (w.effect === "escudo") {
+            battle.foeGuard = "escudo";
+            msg += " Ele ergue um escudo: seu próximo dano cai pela metade.";
+          }
+          if (w.effect === "vinganca") {
+            battle.foeGuard = "vinganca";
+            msg += " A marca está sobre ele: seu próximo golpe perde 70% da força, e você recebe sete retaliações.";
+          }
+          if (w.effect === "vampiro") {
+            var heal = Math.round(dmg * 0.25);
+            battle.foeHp = Math.min(battle.foeMax, battle.foeHp + heal);
+            msg += " Ele recupera <span class='dmg'>" + fmt(heal) + "</span> de HP.";
+          }
+          if (w.effect === "queima" && Math.random() < 0.7) {
+            var bd = Math.round(battle.youMax * 0.03);
+            battle.youHp -= bd;
+            msg += " Queimadura: mais <span class='dmg'>" + fmt(bd) + "</span> em você.";
+          }
+          log(msg, "foe");
+          if (w.effect === "duplo" && Math.random() < 0.4 && battle.youHp > 0) {
+            var extra = Math.round(dmg * 0.5);
+            battle.youHp -= extra;
+            log("<b>Golpe duplo do rival!</b> Mais <span class='dmg'>" + fmt(extra) + "</span> de dano em você.", "foe");
+          }
+          renderBattleHp();
+          if (checkEnd()) return;
+        }
+        battle.turn++;
+        battle.busy = false;
+        drawHand();
+      }
+
+      function checkEnd() {
+        if (battle.foeHp <= 0) { endBattle(true); return true; }
+        if (battle.youHp <= 0) { endBattle(false); return true; }
+        return false;
+      }
+      function endBattle(won) {
+        battle.over = true;
+        battle.busy = false;
+        renderBattleHp();
+        els.handZone.hidden = true;
+        els.btnFight.disabled = false;
+        els.btnFight.textContent = "Lutar contra outro oponente do ranking";
+        if (won) {
+          var reward = battle.enemy.reward;
+          coins += reward;
+          wins++;
+          pushFeed("<b>Vitória na arena:</b> você derrotou <b>" + esc(battle.enemy.name) + "</b> (#" + battle.enemy.rank +
+            " no ranking) e somou <b>+" + fmt(WIN_RANK_BONUS) + "</b> de bônus de ranking.");
+          els.verdict.className = "verdict show";
+          els.verdictLabel.textContent = "Vitória em " + battle.turn + (battle.turn === 1 ? " turno" : " turnos");
+          els.verdictText.textContent = "O arsenal venceu. Desta vez.";
+          els.verdictSub.innerHTML = "Você derrotou <b>" + esc(battle.enemy.name) + "</b> e ganhou <b>" +
+            fmt(reward) + " pontos do jogo</b> e bônus de ranking. E mesmo assim… acho que vai ser pouco pro próximo.";
+          log("<span class='sys'>Fim de batalha:</span> vitória sua, +" + fmt(reward) + " pontos do jogo.", "sys");
+        } else {
+          losses++;
+          pushFeed("<b>Derrota na arena:</b> <b>" + esc(battle.enemy.name) + "</b> (#" + battle.enemy.rank +
+            " no ranking) levou essa. Espere o próximo pacote liberar e volte mais forte.");
+          els.verdict.className = "verdict show lose";
+          els.verdictLabel.textContent = "Derrota em " + battle.turn + (battle.turn === 1 ? " turno" : " turnos");
+          els.verdictText.textContent = "Foi pouco. Literalmente.";
+          els.verdictSub.innerHTML = "<b>" + esc(battle.enemy.name) + "</b> levou essa. Abra o próximo pacote quando liberar, funda cópias, " +
+            "monte sinergias e volte com as 12 armas mais fortes.";
+          log("<span class='sys'>Fim de batalha:</span> derrota. O ranking não perdoa.", "sys");
+        }
+        renderAll();
+        els.verdict.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      /* ================= eventos ================= */
+      els.packsRow.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-pack]");
+        if (!btn || btn.disabled) return;
+        var pack = PACKS.filter(function (p) { return p.id === btn.getAttribute("data-pack"); })[0];
+        if (pack) openPack(pack);
+      });
+      els.top10Grid.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-top10-id]");
+        if (btn) toggleEquip(Number(btn.getAttribute("data-top10-id")));
+      });
+      els.collectionGrid.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-card-id]");
+        if (btn) toggleEquip(Number(btn.getAttribute("data-card-id")));
+      });
+      els.slotsGrid.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-slot-id]");
+        if (btn) toggleEquip(Number(btn.getAttribute("data-slot-id")));
+      });
+      els.filters.addEventListener("click", function (e) {
+        var chip = e.target.closest("[data-origin]");
+        if (!chip) return;
+        filterOrigin = chip.getAttribute("data-origin");
+        Array.prototype.forEach.call(els.filters.querySelectorAll("[data-origin]"), function (c) {
+          c.classList.toggle("active", c === chip);
+        });
+        renderCollection();
+      });
+      els.sortSelect.addEventListener("change", function () {
+        sortMode = els.sortSelect.value;
+        renderCollection();
+      });
+      els.btnAutoEquip.addEventListener("click", function () {
+        equipped = Object.keys(owned)
+          .map(function (id) { return BY_ID[id]; })
+          .sort(function (a, b) { return effPower(b) - effPower(a); })
+          .slice(0, MAX_EQUIP)
+          .map(function (w) { return w.id; });
+        renderAll();
+      });
+      els.btnClearEquip.addEventListener("click", function () {
+        equipped = [];
+        renderAll();
+      });
+      els.heroName.addEventListener("input", function () {
+        renderFighterYou();
+        renderCharRanking();
+        renderHomeProfile();
+      });
+      document.addEventListener("click", function (e) {
+        var tab = e.target.closest("[data-view]");
+        if (tab) { switchView(tab.getAttribute("data-view")); return; }
+        var go = e.target.closest("[data-goto]");
+        if (go) { switchView(go.getAttribute("data-goto")); return; }
+        var challenge = e.target.closest("[data-challenge]");
+        if (challenge) {
+          var npc = CHARACTERS.filter(function (c) { return c.id === challenge.getAttribute("data-challenge"); })[0];
+          switchView("arena");
+          if (npc && equipped.length > 0) startBattle(npc);
+          else updateBattleHint();
+        }
+      });
+      els.difficultyRow.addEventListener("click", function (e) {
+        var chip = e.target.closest("[data-diff]");
+        if (!chip) return;
+        difficulty = chip.getAttribute("data-diff");
+        Array.prototype.forEach.call(els.difficultyRow.querySelectorAll("[data-diff]"), function (c) {
+          c.classList.toggle("active", c === chip);
+        });
+      });
+      els.btnFight.addEventListener("click", function () { startBattle(); });
+
+      /* ================= kit inicial de teste ================= */
+      (function starterKit() {
+        var byName = {};
+        WEAPONS.forEach(function (w) { byName[w.name] = w; });
+        var kit = [
+          "Mjölnir", "Wado Ichimonji", "Sabre de luz duplo", "Arco de Ártemis",
+          "Kubikiribōchō", "Mochila de prótons", "Espada de bronze de Aquiles", "Clava de Héracles"
+        ];
+        kit.forEach(function (name) {
+          if (byName[name]) owned[byName[name].id] = 1;
+        });
+        equipped = kit.slice(0, 4).map(function (name) { return byName[name].id; });
+      })();
+
+      (function initFeed() {
+        var ranking = characterRanking();
+        var top = ranking[0], me = playerRankEntry();
+        rankFeedItems = [
+          "<b>Você entrou no ranking de personagens</b> em <b>#" + me.rank + " de " + ranking.length +
+            "</b>, com poder de ranking <b>" + fmt(me.power) + "</b>. Equipe armas e vença batalhas para subir.",
+          "<b>" + esc(top.name) + "</b> lidera o ranking com poder <b>" + fmt(top.power) + "</b> e 12 armas equipadas.",
+          "Você pode abrir <b>1 pacote grátis de 1 carta a cada 24 horas</b>. Desafie qualquer personagem do ranking na arena enquanto espera."
+        ];
+      })();
+
+      renderPacks();
+      renderAll();
+      updatePackCooldown();
+      setInterval(updatePackCooldown, 1000);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) updatePackCooldown();
+      });
+      window.addEventListener("focus", updatePackCooldown);
+    </script>
+  </body>
+</html>
